@@ -33,3 +33,5 @@ Set `NEXT_PUBLIC_BASE_URL` before building to change the origin in links and met
 After building, run `npm run test:routes` to check pages, agent order and exported data against the pinned inputs.
 
 Use `npm test` in an isolated Chrome session for clipboard and download checks. It replaces the current clipboard contents.
+
+The [manifest](public/manifest.json) lists the Rolefile icons. Inspect the browser tab and home screen icon when reviewing the production build.

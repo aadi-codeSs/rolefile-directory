@@ -3,7 +3,7 @@ import {Header} from '@/lib/header'
 import {Brand} from '@/lib/brand'
 import {origin,docs,repo,catalogTitle,description} from '@/lib/catalog'
 import './style.css'
-export const metadata:Metadata={metadataBase:new URL(origin),title:catalogTitle,description,icons:{icon:'/mark.svg'}}
+export const metadata:Metadata={metadataBase:new URL(origin),title:catalogTitle,description,manifest:'/manifest.json',icons:{icon:'/mark.svg',apple:'/apple-touch-icon.png'}}
 export default function Layout({children}:{children:React.ReactNode}){
  return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Header/>
  <main id="main" className="wrap" tabIndex={-1}>{children}</main>
