@@ -21,3 +21,7 @@ The [catalog module](lib/catalog.ts) exposes short records for browsing. The [fi
 Press Ctrl+K or Cmd+K for quick search. Move with the arrow keys, press Enter to open a role or Escape to dismiss.
 
 The [search desk](lib/desk.tsx) keeps the current result beside the prompt. Try searching for `typescript pro`. Preview, copy or download the full file from the result.
+
+## Run locally
+
+Run `npm run build` followed by `npm start`. Open [localhost:3000](http://localhost:3000/). Browse by tool or use case, compare two roles or open a server’s setup guide.

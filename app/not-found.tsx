@@ -1,0 +1,2 @@
+export const metadata={title:'Page not found · Rolefile'}
+export default function Missing(){return <div className="prose"><div className="label">404 / Rolefile</div><h1>We couldn’t find that file.</h1><p>Check the address or start a new search.</p><div className="buttons"><a className="primary" href="/">Search Rolefile</a><a className="btn" href="/agents/">Browse agents</a><a className="btn" href="/mcp/">MCP servers</a><a className="textlink" href="/llms.txt">Agent index</a></div></div>}
