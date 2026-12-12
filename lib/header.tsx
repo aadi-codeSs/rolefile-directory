@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {usePathname} from 'next/navigation'
 import {Search,Menu,ChevronDown,Github,ArrowUpRight,CornerDownLeft, X} from 'lucide-react'
+import {ThemeToggle} from './theme'
 import {Brand,Icon} from './brand'
 import {rules,repo,docs} from './catalog'
 import {commandScore} from './command-score'
@@ -54,12 +55,15 @@ export function Header(){
   return ()=>{document.removeEventListener('toggle',fitMenu,true);window.removeEventListener('scroll',fitMenu);window.removeEventListener('resize',fitMenu);document.removeEventListener('keydown',key,true);document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close)}
  },[])
  useEffect(()=>{document.getElementById('cmd-'+active)?.scrollIntoView({block:'nearest'})},[active,q])
- const nav=(items:string[][])=>items.map(([name,url])=><a href={url} key={name} className={(path.startsWith('/mcp')?url==='/mcp/':path.includes('/compare')?url===main[2][1]:path==='/'||path.startsWith('/agents')?url==='/agents/':path===url)?'current':''}>{name}{url.startsWith('https')&&<ArrowUpRight size={14}/>}</a>)
+ const section=[...main,...extra].filter(([,url])=>url.startsWith('/')&&(path+'/').startsWith(url)).sort((a,b)=>b[1].length-a[1].length)[0]?.[1]
+ const current=section||(path==='/'||rules.some(r=>path==='/'+r.slug+'/')?'/agents/':'')
+ const nav=(items:string[][])=>items.map(([name,url])=><a href={url} key={name} aria-current={url===current?(url===path?'page':'location'):undefined} className={url===current?'current':''}>{name}{url.startsWith('https')&&<ArrowUpRight size={14}/>}</a>)
  return <>
  <header className="top"><div className="wrap top-inner">
  <Brand/><nav className="desktop-nav" aria-label="Main">{nav(main)}
  <details className="pop"><summary>More <ChevronDown size={15}/></summary><div className="popup">{nav(extra)}</div></details></nav>
  <div className="utilities"><a href={repo} aria-label="Rolefile on GitHub" title="Rolefile on GitHub" className="github"><Github size={19}/></a>
+ <ThemeToggle/>
  <button className="quick" onClick={open} aria-label="Quick search" aria-keyshortcuts="Control+K Meta+K"><Search size={17}/><span>Quick search</span><kbd>Ctrl K</kbd></button>
  <details className="pop mobile-menu"><summary aria-label="Navigation"><Menu size={23}/></summary><nav className="popup">{nav(main.concat(extra))}</nav></details></div>
  </div></header>

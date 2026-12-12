@@ -69,3 +69,7 @@ Test unavailable providers with `node --experimental-strip-types tests/provider.
 For hosted retrieval, use a separate reader token. Run `npm run setup:reader` and review the generated database changes before applying them to your development project.
 
 Try a React Native app with Supabase authentication, slow screens and a schema review. Look for coverage of mobile development, authentication, PostgreSQL and performance. Live inference consumes provider quota.
+
+## Reading preferences
+
+The interface follows the system theme until you choose light or dark in the header. Browser storage keeps a manual choice across visits.
