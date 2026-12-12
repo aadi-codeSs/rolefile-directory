@@ -1,0 +1,202 @@
+[
+  {
+    "url": "https://code.claude.com/docs/en/mcp",
+    "outcome": "retrieved",
+    "title": "Connect Claude Code to tools via MCP - Claude Code Docs (https://code.claude.com/docs/en/mcp)"
+  },
+  {
+    "url": "https://console.settlemint.com/documentation/building-with-settlemint/dev-tools/mcp",
+    "outcome": "retrieved",
+    "title": "MCP (https://console.settlemint.com/documentation/building-with-settlemint/dev-tools/mcp)"
+  },
+  {
+    "url": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+    "outcome": "retrieved",
+    "title": "Create custom subagents - Claude Code Docs (https://docs.anthropic.com/en/docs/claude-code/sub-agents ; rewritten summar"
+  },
+  {
+    "url": "https://docs.convex.dev/ai/using-cursor#setup-the-convex-mcp-server",
+    "outcome": "retrieved",
+    "title": "Using Cursor with Convex | Convex Developer Hub (https://docs.convex.dev/ai/using-cursor)"
+  },
+  {
+    "url": "https://docs.parallel.ai/integrations/mcp/search-mcp",
+    "outcome": "retrieved",
+    "title": "Search MCP (legacy) - Parallel (https://docs.parallel.ai/integrations/mcp/search-mcp)"
+  },
+  {
+    "url": "https://github.com/GLips/Figma-Context-MCP",
+    "outcome": "retrieved",
+    "title": "GitHub - GLips/Figma-Context-MCP: MCP server to provide Figma layout information to AI coding agents like Cursor · GitHu"
+  },
+  {
+    "url": "https://github.com/MindscapeHQ/mcp-server-raygun",
+    "outcome": "retrieved",
+    "title": "GitHub - MindscapeHQ/mcp-server-raygun: Give your AI coding assistants access to Raygun so they can investigate, explain"
+  },
+  {
+    "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+    "outcome": "retrieved",
+    "title": "GitHub - VoltAgent/awesome-claude-code-subagents: A collection of 100+ specialized Claude Code subagents covering a wide"
+  },
+  {
+    "url": "https://github.com/anthropics/claude-code",
+    "outcome": "retrieved",
+    "title": "GitHub - anthropics/claude-code: Claude Code is an agentic coding tool that lives in your terminal, understands your cod"
+  },
+  {
+    "url": "https://github.com/axiomhq/mcp-server-axiom",
+    "outcome": "retrieved",
+    "title": "GitHub - axiomhq/mcp-server-axiom: Axiom Model Context Protocol Server · GitHub (https://github.com/axiomhq/mcp-server-a"
+  },
+  {
+    "url": "https://github.com/calclavia/mcp-obsidian",
+    "outcome": "upstream README missing",
+    "title": "Internal Error ()",
+    "note": "GitHub README probe returned 404. Original URL retained. See fallback on the server page."
+  },
+  {
+    "url": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "outcome": "retrieved",
+    "title": "GitHub - cloudflare/mcp-server-cloudflare: Product specific Cloudflare MCP servers · GitHub (https://github.com/cloudfla"
+  },
+  {
+    "url": "https://github.com/e2b-dev/mcp-server",
+    "outcome": "retrieved",
+    "title": "GitHub - e2b-dev/mcp-server: Giving Claude ability to run code with E2B via MCP (Model Context Protocol) · GitHub (https"
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/github",
+    "outcome": "upstream README missing",
+    "title": "Internal Error ()",
+    "note": "GitHub README probe returned 404. Original URL retained. See fallback on the server page."
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres",
+    "outcome": "upstream README missing",
+    "title": "Internal Error ()",
+    "note": "GitHub README probe returned 404. Original URL retained. See fallback on the server page."
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/sentry",
+    "outcome": "upstream README missing",
+    "title": "Internal Error ()",
+    "note": "GitHub README probe returned 404. Original URL retained. See fallback on the server page."
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/slack",
+    "outcome": "upstream README missing",
+    "title": "Internal Error ()",
+    "note": "GitHub README probe returned 404. Original URL retained. See fallback on the server page."
+  },
+  {
+    "url": "https://github.com/nganiet/mcp-vercel",
+    "outcome": "retrieved",
+    "title": "GitHub - nganiet/mcp-vercel: MCP server connecting Claude to Vercel · GitHub (https://github.com/nganiet/mcp-vercel)"
+  },
+  {
+    "url": "https://github.com/prisma/mcp",
+    "outcome": "retrieved",
+    "title": "GitHub - prisma/mcp · GitHub (https://github.com/prisma/mcp)"
+  },
+  {
+    "url": "https://github.com/supabase-community/mcp-supabase/tree/main/packages/mcp-server-postgrest",
+    "outcome": "unverified",
+    "title": "Internal Error ()"
+  },
+  {
+    "url": "https://github.com/upstash/mcp-server",
+    "outcome": "retrieved",
+    "title": "GitHub - upstash/mcp-server: Upstash Model Context Server · GitHub (https://github.com/upstash/mcp-server)"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+    "outcome": "retrieved",
+    "title": "Introducing Claude Code - YouTube (https://www.youtube.com/watch?v=AJpK3YTTKZ4)"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=OdtGN27LchE",
+    "outcome": "unverified",
+    "title": "Internal Error ()"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=P-5bWpUbO60",
+    "outcome": "retrieved",
+    "title": "Claude Code Setup That Actually Works | Full Tutorial 2025 - YouTube (https://www.youtube.com/watch?v=P-5bWpUbO60)"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=SUysp3sJHbA",
+    "outcome": "retrieved",
+    "title": "Claude Code Tutorial #1 - Introduction & Setup - YouTube (https://www.youtube.com/watch?v=SUysp3sJHbA)"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=UVJXh57MgI0",
+    "outcome": "retrieved",
+    "title": "The only Claude Code guide you'll ever need (Opus 4.5) - YouTube (https://www.youtube.com/watch?v=UVJXh57MgI0)"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=eMZmDH3T2bY",
+    "outcome": "unverified",
+    "title": "Internal Error ()"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=v1ynWeHhzXs",
+    "outcome": "unverified",
+    "title": "Internal Error ()"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=yAslhELtKEg",
+    "outcome": "unverified",
+    "title": "Internal Error ()"
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/github",
+    "outcome": "retrieved",
+    "note": "Archived README verified with GitHub. See archive maintenance notice."
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sentry",
+    "outcome": "retrieved",
+    "note": "Archived README verified with GitHub. See archive maintenance notice."
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres",
+    "outcome": "retrieved",
+    "note": "Archived README verified with GitHub. See archive maintenance notice."
+  },
+  {
+    "url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack",
+    "outcome": "retrieved",
+    "note": "Archived README verified with GitHub. See archive maintenance notice."
+  },
+  {
+    "url": "https://github.com/MarkusPfundstein/mcp-obsidian",
+    "outcome": "retrieved",
+    "note": "Secondary documentation or attribution."
+  },
+  {
+    "url": "https://supabase.com/docs/guides/getting-started/mcp",
+    "outcome": "retrieved",
+    "note": "Secondary documentation or attribution."
+  },
+  {
+    "url": "https://github.com/github/github-mcp-server",
+    "title": "GitHub - github/github-mcp-server: GitHub's official MCP Server · GitHub",
+    "outcome": "retrieved"
+  },
+  {
+    "url": "https://docs.sentry.io/product/sentry-mcp/",
+    "title": "Sentry MCP",
+    "outcome": "retrieved"
+  },
+  {
+    "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+    "title": "Overview | Slack Developer Docs",
+    "outcome": "retrieved"
+  },
+  {
+    "url": "https://supabase.com/docs/guides/ai-tools/mcp",
+    "title": "Supabase MCP Server | Supabase Docs",
+    "outcome": "retrieved"
+  }
+]
