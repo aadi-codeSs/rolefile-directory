@@ -1,0 +1,23 @@
+import fs from 'node:fs'
+const read=file=>JSON.parse(fs.readFileSync('evidence/'+file+'.json'))
+const baseline=read('baseline/metrics'),after=read('after/metrics')
+const flow=read('universal/results'),exports=read('exports').summary
+const number=n=>n.toLocaleString('en-US')
+const image=(key,title)=>'<figure><figcaption>'+title+'</figcaption><img loading="lazy" alt="'+title+'" src="data:image/png;base64,'+fs.readFileSync('evidence/'+key+'.png').toString('base64')+'"></figure>'
+const slides=(title,pairs,open=false)=>'<details '+(open?'open':'')+'><summary>'+title+'</summary><div class="pair">'+pairs.map(p=>image(...p)).join('')+'</div></details>'
+const feature=(name,paths,open=false)=>slides(name,paths.map(([k,v])=>['universal/'+k,v]),open)
+const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rolefile · Visual review</title><style>body{max-width:1460px;margin:auto;padding:clamp(12px,3vw,46px);background:#f7f7f2;color:#191c22;font:16px/1.55 system-ui}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;margin:20px 0 0}h2{margin-top:38px}p{max-width:84ch}b,summary{color:#244acb}details{border-top:1px solid #c9cdce;padding:12px 0}summary{font-weight:600;padding:6px;cursor:pointer}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}figure{margin:0}figcaption{padding:10px 0}img{display:block;max-width:100%;border:1px solid #dadddc;border-radius:7px;box-sizing:border-box}table{border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #dadddc;padding:6px 14px 6px 0}.scroll{overflow:auto}</style><main><b>Rolefile / 12 December 2026</b><h1>From a task to a reviewed team</h1><p>Production build in Chrome '+flow.browser+'. The examples use a synthetic React Native brief and local keyword ranking. The personalized approval flow used a test response. No live AI, native execution or field-performance results are implied.</p>'+
+ '<p><strong>'+exports.pairs+' platform packages</strong> · '+number(exports.files)+' files · '+flow.scans.length+' new axe scans · '+flow.issues.length+' outstanding automated layout or accessibility findings in these states.</p>'+
+ '<h2>Find my agent</h2>'+
+ feature('Task and recommendations',[['draft','Edit the brief before submission'],['matches','Check the best match and platform requirements']],true)+
+ feature('Inspect and select',[['team','Review the PostgreSQL role and its instructions'],['setup','Inspect tool availability and setup']],true)+
+ feature('Download review',[['bundle','Inspect the manifest before saving the ZIP'],['chatgpt-companion','Choose an individual file for a GPT']],true)+
+ feature('Touch workflow',[['touch-input','Enter a task'],['touch-results','Manage the team'],['touch-reader','Review instructions'],['touch-final','Read the last line with Copy still available']])+
+ feature('Service and recovery states',[['loading','Matching in progress'],['disconnected','Local fallback after a request failure'],['personalization-error','Personalization unavailable'],['clarify','Vague task'],['no-match','No credible candidate'],['recovery','Hard reload discards the draft']])+
+ feature('Responsive layouts',[['results-1024','Short landscape'],['results-768','Tablet'],['results-320','Narrow phone'],['double-text','Doubled text at 320px']])+
+ '<h2>Original browsing flow</h2><p>These captures compare the audited archive with the upgraded application at the same viewport. Open any group to inspect it. All images are embedded locally.</p>'+
+ after.map(row=>{const w=row.width;return slides('Before and after at '+w+' CSS px',['home','filtered',w>=980?'preview':'reader'].flatMap(key=>[['baseline/'+key+'-'+w,'Audited · '+key],['after/'+key+'-'+w,'Updated · '+key]]))}).join('')+
+ '<h2>Local measurements</h2><p>Single loads of the home page. JS is decoded script bytes and CLS is observed layout shift. The last column counts fully visible row copy buttons. These are samples, not field percentiles.</p><div class="scroll"><table><thead><tr><th>Width</th><th>JS before / after</th><th>CLS before / after</th><th>Copy before / after</th></tr></thead><tbody>'+
+ after.map(a=>{const b=baseline.find(x=>x.width===a.width);return '<tr><td>'+a.width+'</td><td>'+number(b.js)+' / '+number(a.js)+'</td><td>'+b.cls.toFixed(5)+' / '+a.cls.toFixed(5)+'</td><td>'+b.buttons+' / '+a.buttons+'</td></tr>'}).join('')+'</tbody></table></div></main></html>'
+fs.writeFileSync('Rolefile-Review.html',html)
+console.log('Embedded',html.split('data:image/png').length-1,'screenshots')

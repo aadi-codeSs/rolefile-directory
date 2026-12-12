@@ -57,3 +57,5 @@ An optional Supabase index uses pgvector for retrieval. Keep management credenti
 The [server](server/api.ts) validates model responses against actual candidates. Personalization can amend the task context, steps and checks. The converter controls the file path and permissions.
 
 In **Find my agent**, describe the task and choose a platform. Keep the best match or select a team, review the members and download their configurations.
+
+Use `npm run test:universal` for provider fixtures and browser coverage. The archive checks compare extracted configuration bytes with the expected files.
