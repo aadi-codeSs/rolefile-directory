@@ -1,17 +1,19 @@
 import fs from 'node:fs'
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import {start} from './server.mjs'
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const report=read('evidence/routes.json')
 const out=process.env.AUDIT_DIR||'evidence'
-const browser=await chromium.launch({channel:'chrome'})
+const browser=await localBrowser()
 const {url,close}=process.env.CHECK_ORIGIN?{url:process.env.CHECK_ORIGIN,close:async()=>{}}:await start()
+const scheme=process.argv[2]==='dark'?'dark':'light'
+const widths=[1440,768,390,375,320]
 const errors=[],checks=[],pages=report.pages
 const records=new Set(report.records.map(x=>'/'+x.slug+'/'))
 const tasks=pages.slice()
 fs.mkdirSync(out,{recursive:true})
 async function worker(){
- const page=await browser.newPage({viewport:{width:1440,height:900}})
+ const page=await browser.newPage({colorScheme:scheme,viewport:{width:1440,height:900}})
  await page.route('https://**/*',route=>route.abort())
  page.on('pageerror',e=>errors.push([page.url(),e.message.slice(0,200)]))
  page.on('console',msg=>{if(msg.type()==='error'&& !msg.text().includes('Failed to load resource'))errors.push([page.url(),msg.text().slice(0,200)])})
@@ -27,11 +29,12 @@ async function worker(){
    if(path==='/'||path==='/agents/')await page.locator('.preview pre').waitFor()
    await page.evaluate(()=>document.fonts.ready)
    const result={path,status:r.status(),issues:[],views:[]}
-   for(const w of [1440,390,320]){
-    if(w!==1440)await page.setViewportSize({width:w,height:w===390?844:680})
-    const details=await page.evaluate(async({agent,h1,w})=>{
+   for(const w of widths){
+    if(w!==1440)await page.setViewportSize({width:w,height:({768:1024,390:844,375:812})[w]||680})
+    const details=await page.evaluate(async({agent,h1,w,scheme})=>{
      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
      const problems=[]
+     if(document.documentElement.dataset.theme!==scheme)problems.push('wrong theme')
      const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
      if(document.documentElement.scrollWidth>innerWidth+1)problems.push('page overflow '+document.documentElement.scrollWidth)
      if(!$('main')||!$('h1')||!$('h1').offsetHeight||!$('h1').innerText.trim()||!document.title.includes('Rolefile'))problems.push('missing page content')
@@ -64,7 +67,7 @@ async function worker(){
       if(a.right>b.left+1&&a.bottom>b.top&&a.top<b.bottom)problems.push('title collides with actions')
      }
      return {width:w,height:document.documentElement.scrollHeight,issues:[...new Set(problems)]}
-    },{agent,h1,w})
+    },{agent,h1,w,scheme})
     result.views.push(details)
     result.issues.push(...details.issues.map(s=>w+' '+s))
    }
@@ -77,7 +80,7 @@ try{await Promise.all(Array.from({length:4},worker))}finally{await browser.close
 const problems=checks.filter(p=>p.issues.length||p.status!==200)
 const counts={}
 for(const x of problems)for(const issue of x.issues)counts[issue]=(counts[issue]||0)+1
-const summary={pages:checks.length,views:checks.reduce((n,x)=>n+x.views.length,0),bad:problems.length,errors:errors.length,counts}
+const summary={scheme,pages:checks.length,views:checks.reduce((n,x)=>n+x.views.length,0),bad:problems.length,errors:errors.length,counts}
 console.log(summary,problems.slice(0,2),errors.slice(0,3))
-fs.writeFileSync(out+'/render.json',JSON.stringify({summary,checks:checks.sort((a,b)=>a.path.localeCompare(b.path)),errors},null,2))
+fs.writeFileSync(out+(scheme==='light'?'/render.json':'/render-dark.json'),JSON.stringify({summary,checks:checks.sort((a,b)=>a.path.localeCompare(b.path)),errors},null,2))
 process.exit(problems.length||errors.length||checks.length!==432?1:0)

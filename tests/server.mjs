@@ -1,3 +1,4 @@
+import './loopback.mjs'
 import next from 'next'
 import http from 'node:http'
 import {once} from 'node:events'

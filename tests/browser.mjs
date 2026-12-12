@@ -1,10 +1,10 @@
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import {createHash} from 'node:crypto'
 import {strict as assert} from 'node:assert'
 import {start} from './server.mjs'
 import fs from 'node:fs'
 const channel=process.env.BROWSER_CHANNEL||'chrome'
-const browser=await chromium.launch({channel})
+const browser=await localBrowser(channel)
 const {url,close}=await start()
 const results=[],screens=[],exportsTested=[],observations=[],accessibility=[],errors=[]
 const hash=s=>createHash('sha256').update(s).digest('hex')
@@ -19,6 +19,7 @@ async function test(id,description,fn){
 }
 async function make(w,h,mobile=false){
  const context=await browser.newContext({viewport:{width:w,height:h},isMobile:mobile,hasTouch:mobile,acceptDownloads:true,permissions:['clipboard-read','clipboard-write']})
+ await context.route(/^https?:\/\/(?!127\.0\.0\.1:|localhost:)/,r=>r.abort())
  const page=await context.newPage()
  await page.route('https://**/*',request=>request.abort())
  page.setDefaultTimeout(4800)
@@ -331,7 +332,11 @@ await test('mobile-jump','Touch the last category and return from a phone reader
  assert(top>=95&&top<180,'Expected unobscured category, got '+top)
  const preview=loc('#research-and-analysis .show-preview').first()
  await preview.focus();const focus=await preview.getAttribute('id'),y=await page.evaluate(()=>scrollY)
- await preview.tap();await loc('.full').waitFor();await loc('.back').tap();await waits(730)
+ await preview.tap();await loc('.full').waitFor();await loc('.back').tap()
+ // A history load starts with 117 static rows. Wait for the actual late category
+ // and its two-frame scroll restoration, then assert both focus and position.
+ await preview.waitFor()
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))))
  assert.equal(await page.evaluate(()=>document.activeElement.id),focus)
  assert(Math.abs(await page.evaluate(()=>scrollY)-y)<4)
 })

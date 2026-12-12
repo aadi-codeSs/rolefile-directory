@@ -1,12 +1,12 @@
 // Actual browser downloads for all six targets. No model fixtures or credentials.
 import fs from 'node:fs'
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import {start} from './server.mjs'
 import {brief} from './evaluation.mjs'
 import assert from 'node:assert/strict'
 for(const k of ['GROQ_API_KEY','OPENAI_API_KEY','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','SUPABASE_PUBLISHABLE_KEY','ROLEFILE_READER_TOKEN'])process.env[k]=''
 const {url,close}=await start()
-const browser=await chromium.launch({channel:'chrome'})
+const browser=await localBrowser()
 const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true})
 await page.route('https://**/*',r=>r.abort())
 const dir='evidence/bundles'

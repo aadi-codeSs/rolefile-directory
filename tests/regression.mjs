@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import {strict as assert} from 'node:assert'
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import {start} from './server.mjs'
 import {pairPaths} from './reference.mjs'
-const browser=await chromium.launch({channel:'chrome'})
+const browser=await localBrowser()
 const {url,close}=await start()
 const out='evidence/regression'
 fs.mkdirSync(out,{recursive:true})

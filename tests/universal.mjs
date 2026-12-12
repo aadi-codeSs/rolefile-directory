@@ -1,4 +1,4 @@
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import {start} from './server.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -6,9 +6,11 @@ import {brief,expected} from './evaluation.mjs'
 import {convert} from '../lib/convert.ts'
 import {agents} from '../server/index.ts'
 for(const k of ['GROQ_API_KEY','OPENAI_API_KEY','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','SUPABASE_PUBLISHABLE_KEY','ROLEFILE_READER_TOKEN'])process.env[k]=''
-const dir='evidence/universal/'
+const dark=process.argv[2]==='dark'
+const colorScheme=dark?'dark':'light'
+const dir=dark?'evidence/universal-dark/':'evidence/universal/'
 fs.mkdirSync(dir,{recursive:true})
-const {url,close}=await start(),b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'})
+const {url,close}=await start(),b=await localBrowser(process.env.CHROME_CHANNEL)
 const log=[],issues=[],requests=[],errors=[],scans=[]
 const check=(name,ok)=>{assert.ok(ok,name);log.push(name);console.log('ok',name)}
 const std=(p,id='typescript-pro')=>JSON.parse(fs.readFileSync('public/data/exports/1.0.0/'+id+'/'+p+'.json'))
@@ -51,7 +53,7 @@ const doubled=()=>page.evaluate(()=>{
  for(const [el,px] of list)el.style.fontSize=px*2+'px'
 })
 try{
-page=await b.newPage({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],reducedMotion:'reduce'})
+page=await b.newPage({colorScheme,viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write'],reducedMotion:'reduce'})
 await config(page)
 await page.goto(url+'/?q=typescript+pro')
 await loc('#preview-typescript-pro').waitFor()
@@ -151,7 +153,7 @@ await choose('Clear task')
 check('Clear task removes derived results',!await loc('.team-block').count()&&!await loc('.brief textarea').inputValue())
 await page.close()
 
-page=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+page=await b.newPage({colorScheme,viewport:{width:390,height:844},hasTouch:true,isMobile:true})
 await config(page)
 await page.addInitScript(()=>{
  Object.defineProperty(Storage.prototype,'setItem',{value:()=>{throw Error('Storage blocked')}})
@@ -200,7 +202,7 @@ check('Layout and accessibility findings '+issues.length,!issues.length)
  if(!page.isClosed())await page.screenshot({path:dir+'failure.png'}).catch(()=>{})
  process.exitCode=1
 }finally{
- fs.writeFileSync(dir+'results.json',JSON.stringify({browser:b.version(),log,issues,errors,requests,scans},null,2))
+ fs.writeFileSync(dir+'results.json',JSON.stringify({browser:b.version(),colorScheme,log,issues,errors,requests,scans},null,2))
  await b.close();await close()
 }
 process.exit(process.exitCode||0)

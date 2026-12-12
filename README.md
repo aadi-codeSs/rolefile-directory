@@ -75,3 +75,5 @@ Try a React Native app with Supabase authentication, slow screens and a schema r
 The interface follows the system theme until you choose light or dark in the header. Browser storage keeps a manual choice across visits.
 
 Switch between platforms in the reader before copying. If clipboard access is blocked, select the visible text manually. Editing a task invalidates changes tied to the earlier brief.
+
+Run `npm run test:themes` for theme selection, contrast and interaction checks. The responsive suites inspect the same views in each theme.

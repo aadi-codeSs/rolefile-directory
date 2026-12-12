@@ -127,7 +127,8 @@ async function inspect(route){
   linkedAgents.push({slug:route,siblings,relatedOK})
   const summary=tree.find(n=>n.tagName==='summary'&&attr(n,'aria-label')?.startsWith('Show all '))
   compare(route+' full tool menu',summary?.parentNode.childNodes.flatMap(el=>el.tagName==='div'?el.childNodes.filter(n=>['a','span'].includes(n.tagName)).map(text):[]),expected.find(x=>x.slug===route).libs)
-  compare(route+' actions',find('button').map(n=>attr(n,'title')).filter(Boolean),['Copy prompt','Download','Share link'])
+  // The header now has one additional titled button. Check it and the original actions in order.
+  compare(route+' actions',find('button').map(n=>attr(n,'title')).filter(Boolean),['Switch to dark mode','Copy prompt','Download','Share link'])
   const record=data.find(r=>r.slug===route)
   const markdown=await (await request('/data/rules/'+route+'.md')).text()
   const single=(await (await request('/data/rules/'+route+'.json')).json()).data

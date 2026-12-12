@@ -1,11 +1,11 @@
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import {brief} from './evaluation.mjs'
 import {readFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 // Explicit live test against the loopback production server. Uses real provider quota.
 mkdirSync('work',{recursive:true})
 const app='http://127.0.0.1:4812'
-const b=await chromium.launch({channel:'chrome'})
+const b=await localBrowser()
 const page=await b.newPage({viewport:{width:1440,height:900}})
 page.setDefaultTimeout(10000)
 const click=async txt=>page.getByText(txt,{exact:true}).first().click()

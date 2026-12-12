@@ -1,7 +1,8 @@
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 import json, tomllib
-root=Path('evidence/universal')
+import sys
+root=Path('evidence/universal-dark' if 'dark' in sys.argv[1:] else 'evidence/universal')
 expected=['mobile-developer','auth-integration-engineer','postgres-pro','performance-engineer']
 with ZipFile(root/'team.zip') as z:
  assert z.testzip() is None

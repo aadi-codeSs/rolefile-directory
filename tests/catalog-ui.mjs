@@ -1,11 +1,11 @@
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import {strict as assert} from 'node:assert'
 import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 import {start} from './server.mjs'
 import {expected,catIds} from './reference.mjs'
 
-const browser=await chromium.launch({channel:'chrome'})
+const browser=await localBrowser()
 const {url,close}=await start()
 const logs=[],errors=[]
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))

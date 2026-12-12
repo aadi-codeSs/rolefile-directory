@@ -1,10 +1,10 @@
-import {chromium} from 'playwright'
+import {localBrowser} from './local-browser.mjs'
 import fs from 'node:fs'
 import {pathToFileURL} from 'node:url'
 const {start}=await import(pathToFileURL(process.cwd()+'/tests/server.mjs'))
 const dir=process.argv[2]
 fs.mkdirSync(dir,{recursive:true})
-const b=await chromium.launch({channel:'chrome'}),{url,close}=await start()
+const b=await localBrowser(),{url,close}=await start()
 const metrics=[]
 try{
 for(const [width,height] of [[1440,900],[1366,768],[768,960],[390,844],[320,720],[1024,480]]){
