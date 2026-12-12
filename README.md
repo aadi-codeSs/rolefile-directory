@@ -67,3 +67,5 @@ Set `GROQ_API_KEY` in `.env.local` and restart to enable AI ranking and personal
 Test unavailable providers with `node --experimental-strip-types tests/provider.mjs`. Confirm that keyword results remain clearly labeled when AI ranking is unavailable.
 
 For hosted retrieval, use a separate reader token. Run `npm run setup:reader` and review the generated database changes before applying them to your development project.
+
+Try a React Native app with Supabase authentication, slow screens and a schema review. Look for coverage of mobile development, authentication, PostgreSQL and performance. Live inference consumes provider quota.

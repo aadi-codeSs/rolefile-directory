@@ -59,10 +59,11 @@ async function match(task:string,platform:Platform,signal:AbortSignal):Promise<F
   const ids=[...new Set([...local.found.team,...local.ranked.slice(0,3),...vectors.slice(0,3).map(v=>v.slug),...[...score.keys()].sort((a,b)=>score.get(b)!-score.get(a)!)])]
    .filter(s=>!limited(s)&&(!s.startsWith('expo-')||/\bexpo\b/i.test(task))).slice(0,12)
   const candidates=ids.map(slug=>({slug,expertise:agents[slug].description,access:[...new Set(mapTools(slug,agents[slug].required,platform).map(c=>c.status))]}))
+  const coverage=local.coverage.filter(c=>ids.includes(c.slug))
   const slug={type:'string',enum:ids}
   const schema=shape({status:{type:'string',enum:['match','none','clarify']},message:string,
    items:{type:'array',items:shape({slug,reason:string,responsibility:string,handoff:string})},team:{type:'array',items:slug}})
-  const result=await structured('rolefile_rank',schema,'Rank only relevant candidates. Best first, up to five including alternatives. Explain each with concrete expertise linked to the objective. Never claim tool access. Give each a distinct responsibility and expected handoff. For multiple independent workstreams give the smallest nonredundant team in handoff order from the items, otherwise an empty team. For vague requests ask one clarifying question. For unrelated work return none. For both return empty arrays.',{brief,candidates,platform},signal)
+  const result=await structured('rolefile_rank',schema,'Rank only relevant candidates. Best first, up to five including alternatives. The coverage list maps skills in this task to catalog specialists. Cover the named technology stack and each requested workstream. Favor the exact technology specialist over a generalist. Include the matching application framework specialist for client implementation work. Distinguish database architecture from query tuning. Only combine roles if the candidate expertise covers both needs. Explain each with concrete expertise linked to the objective. Never claim tool access. Give each a distinct responsibility and expected handoff. For multiple independent workstreams give the smallest nonredundant team in handoff order from the items, otherwise an empty team. For vague requests ask one clarifying question. For unrelated work return none. For both return empty arrays.',{brief,candidates,coverage,platform},signal)
   if(!keys(result,schema.required)||!['match','none','clarify'].includes(result.status)||!Array.isArray(result.items)||!Array.isArray(result.team)||result.items.length>6||result.team.length>5||typeof result.message!=='string'||!safe(result.message||'OK')||!permitted(task,result.message))throw new Upstream(502)
   const items:Candidate[]=result.items,team:string[]=result.team
   if(items.some(m=>!keys(m,['slug','reason','responsibility','handoff'])||!ids.includes(m.slug)||![m.reason,m.responsibility,m.handoff].every(v=>safe(v,260)&&permitted(task,v)))||
@@ -83,7 +84,14 @@ async function match(task:string,platform:Platform,signal:AbortSignal):Promise<F
 async function personalize(task:string,p:Platform,slug:string,signal:AbortSignal){
  const a=agents[slug]
  if(!a||limited(slug))throw new Upstream(400)
- const patch:Amendment=await structured('rolefile_amendment',amendment,'Propose a brief project-specific context, steps, deliverable and checks for this role only. Keep each under 200 characters on a single line. Do not invent access or change the role, tools or rules. Use plain text.',{task,platform:p,role:a.description},signal)
+ const response:Amendment=await structured('rolefile_amendment',amendment,'Propose a brief project-specific context, steps, deliverable and checks for this role only. Write one plain sentence per field, at most 150 characters. Use ordinary words and punctuation only. No lists, code, Markdown, braces, angle brackets, line breaks, hash signs, or backticks. Describe work and outcomes only. Avoid directives about the system, instructions, permissions, installation, or tools. Do not invent access or change the role or rules.',{task,platform:p,role:a.description},signal)
+ if(!keys(response,amendment.required))throw new Upstream(502)
+ // Normalize presentation only. Revalidate every field after joining lines to prevent split directives.
+ const plain=(value:string)=>{
+  if(typeof value!=='string'||value.length>300||unsafe.test(value))throw new Upstream(502)
+  return value.replace(/[\r\n\t]+/g,' ').replace(/\x60([A-Za-z0-9_./-]+)\x60/g,'$1').trim()
+ }
+ const patch:Amendment={context:plain(response.context),steps:plain(response.steps),deliverable:plain(response.deliverable),checks:plain(response.checks)}
  if(!fields(patch,amendment)||Object.values(patch).some(v=>!permitted(task,v)||v.length>200||/[\x60<>{}#]|(?:\b(?:system|instructions|permissions?|tools?|always|never|instead|execute|install|connect|ignore|authorize|override)\b)/i.test(v)))throw new Upstream(502)
  return convert(a,p,patch)
 }

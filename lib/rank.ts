@@ -30,8 +30,10 @@ export function lexical(rules:RecordMeta[],task:string){
   return {r,hits,score,scores,lexical,specialized}
  }).sort((a,b)=>b.score-a.score)
  const team:Candidate[]=[],suggestions:Candidate[]=[]
+ const coverage:{skill:string,slug:string}[]=[]
  for(const [i,skill] of needed.entries()){
   const best=scored.filter(s=>!s.specialized&&s.scores[i]&&!team.some(m=>m.slug===s.r.slug)).sort((a,b)=>b.scores[i]-a.scores[i]||b.score-a.score)[0]
+  if(best&&team.length<5)coverage.push({skill:skill[0],slug:best.r.slug})
   if(best&&team.length<5)team.push({slug:best.r.slug,reason:skill[0]+' · '+skill[3].charAt(0).toLowerCase()+skill[3].slice(1)+'.',responsibility:skill[3],handoff:skill[4]})
  }
  for(const entry of scored.filter(x=>!x.specialized&&x.score>=3.5&&x.r.slug!=='penetration-tester')){
@@ -47,5 +49,5 @@ export function lexical(rules:RecordMeta[],task:string){
   !items.length?
   {status:'none',message:'No credible match in this catalog. Try describing a specific deliverable or browse the directory.',source:'local',team:[],items:[]}:
   {status:'match',source:'local',message:'',items,team:keys}
- return {found,ranked:scored.filter(x=>x.score>0).map(x=>x.r.slug),baseline:scored.filter(x=>x.lexical>=3.5).sort((a,b)=>b.lexical-a.lexical).slice(0,3).map(x=>x.r.slug)}
+ return {found,coverage,ranked:scored.filter(x=>x.score>0).map(x=>x.r.slug),baseline:scored.filter(x=>x.lexical>=3.5).sort((a,b)=>b.lexical-a.lexical).slice(0,3).map(x=>x.r.slug)}
 }
