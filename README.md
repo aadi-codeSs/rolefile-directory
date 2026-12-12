@@ -25,3 +25,5 @@ The [search desk](lib/desk.tsx) keeps the current result beside the prompt. Try 
 ## Run locally
 
 Run `npm run build` followed by `npm start`. Open [localhost:3000](http://localhost:3000/). Browse by tool or use case, compare two roles or open a server’s setup guide.
+
+Set `NEXT_PUBLIC_BASE_URL` before building to change the origin in links and metadata. The sitemap, robots file and `/llms.txt` use that origin.
