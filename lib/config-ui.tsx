@@ -14,7 +14,7 @@ export function Modal({title,children,close}:{title:string,children:ReactNode,cl
  <div><div className="modalbar"><h2>{title}</h2><button aria-label="Close dialog" className="square" onClick={close}><X size={19}/></button></div>{children}</div></dialog>,document.body)
 }
 export function Disclosure(){
- return <p className="disclosure">When AI is enabled, submission sends your task and catalog details to OpenAI. Matching sends a query vector to Supabase. Leave out secrets. Drafts clear on reload.</p>
+ return <p className="disclosure">When configured, Groq receives your task and relevant catalog details on submission. Optional Supabase search receives a query vector. Leave out secrets. Drafts clear on reload.</p>
 }
 export function Brief({value,change,submit}:{value:string,change:(v:string)=>void,submit?:()=>void}){
  return <label className="brief">What do you want to accomplish?

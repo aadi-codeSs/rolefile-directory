@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import type {Agent} from '../lib/ports.ts'
-export const model='text-embedding-3-small',dimensions=1536,indexVersion=1
+import {features,model,dimensions,indexVersion} from './features.ts'
 type Meta={slug:string,content_hash:string,embedding_model:string,dimensions:number,index_version:number}
 type Doc=Meta&{searchable:string}
 export const agents=JSON.parse(fs.readFileSync('generated/definitions.json','utf8')) as Record<string,Agent>
@@ -23,9 +23,10 @@ export async function jsonCall(url:string,body:unknown,headers:Record<string,str
  if(text.length>5000000)throw new Upstream(502)
  return text?JSON.parse(text):null
 }
-export function openai(path:string,body:unknown,signal:AbortSignal){
- if(!process.env.OPENAI_API_KEY)throw new Upstream(503)
- return jsonCall('https://api.openai.com/v1/'+path,body,{Authorization:'Bearer '+process.env.OPENAI_API_KEY},signal)
+export function groq(body:unknown,signal:AbortSignal){
+ const key=process.env.GROQ_API_KEY?.trim()
+ if(!key)throw new Upstream(503)
+ return jsonCall('https://api.groq.com/openai/v1/chat/completions',body,{Authorization:'Bearer '+key},signal)
 }
 export function db(path:string,body:unknown,signal:AbortSignal,method='POST'){
  const base=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -39,17 +40,13 @@ export function db(path:string,body:unknown,signal:AbortSignal,method='POST'){
 function aligned(a:Doc,b?:Meta){
  return b&&b.content_hash===a.content_hash&&b.embedding_model===model&&b.dimensions===dimensions&&b.index_version===indexVersion
 }
-export async function embed(texts:string[],signal:AbortSignal){
- const data=await openai('embeddings',{model,input:texts,dimensions,encoding_format:'float'},signal)
- if(data?.model!==model||!Array.isArray(data.data)||data.data.length!==texts.length)throw new Upstream(502)
- return texts.map((_,i)=>{
-  const v=data.data[i]?.embedding
-  if(data.data[i]?.index!==i||!Array.isArray(v)||v.length!==dimensions||!v.every(Number.isFinite))throw new Upstream(502)
-  return v as number[]
- })
-}
+let cached:number[][]|undefined
 export async function retrieve(task:string,signal:AbortSignal){
- const [query_embedding]=await embed([task],signal)
+ const query_embedding=features(task)
+ if(!process.env.SUPABASE_URL&&!process.env.SUPABASE_SERVICE_ROLE_KEY){
+  const vectors=cached??=docs.map(d=>features(d.searchable))
+  return docs.map((d,i)=>({slug:d.slug,similarity:vectors[i].reduce((sum,x,j)=>sum+x*query_embedding[j],0)})).sort((a,b)=>b.similarity-a.similarity||a.slug.localeCompare(b.slug))
+ }
  const rows:(Meta&{similarity:number})[]=await db('rpc/rolefile_search',{query_embedding},signal)
  if(!Array.isArray(rows)||rows.length!==docs.length||!rows.every(x=>Number.isFinite(x.similarity)&&Math.abs(x.similarity)<=1.001))throw new Upstream(409)
  const map=new Map(rows.map(x=>[x.slug,x]))
@@ -63,7 +60,7 @@ export async function refresh(){
  const seen=new Map(rows.map(r=>[r.slug,r])),changed=docs.filter(d=>!aligned(d,seen.get(d.slug)))
  for(let i=0;i<changed.length;i+=16){
   const batch=changed.slice(i,i+16)
-  const vectors=await embed(batch.map(d=>d.searchable),timeout())
+  const vectors=batch.map(d=>features(d.searchable))
   await db('rolefile_catalog?on_conflict=slug',batch.map((d,j)=>({...d,embedding:vectors[j]})),timeout())
  }
  const obsolete=rows.filter(r=>!Object.hasOwn(agents,r.slug))

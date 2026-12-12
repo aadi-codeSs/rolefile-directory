@@ -15,6 +15,7 @@ const skills=[
  ['research','market research|competitive analysis','market research|competitive','Review the market evidence','Source-backed findings']
 ]
 const has=(s:string,term:string)=>new RegExp('\\b(?:'+term+')\\b','i').test(s)
+export const skillTerms=(s:string)=>skills.filter(x=>has(s,x[1])).map(x=>x[0])
 export function lexical(rules:RecordMeta[],task:string){
  const terms=words(task),needed=skills.filter(s=>has(task,s[1]))
  const all=rules.map(r=>({...r,terms:words(r.title+' '+r.description),name:r.title.toLowerCase()}))

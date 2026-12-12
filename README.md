@@ -59,3 +59,7 @@ The [server](server/api.ts) validates model responses against actual candidates.
 In **Find my agent**, describe the task and choose a platform. Keep the best match or select a team, review the members and download their configurations.
 
 Use `npm run test:universal` for provider fixtures and browser coverage. The archive checks compare extracted configuration bytes with the expected files.
+
+## Optional Groq setup
+
+Set `GROQ_API_KEY` in `.env.local` and restart to enable AI ranking and personalization. Local text features let you use the catalog without an embedding API.
