@@ -39,8 +39,8 @@ export function Header(){
  }
  useEffect(()=>{
   function key(e:KeyboardEvent){
-   if(document.querySelector("dialog.manual[open]"))return
-   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}
+   if(e.isComposing||document.querySelector("dialog.manual[open],dialog.config-modal[open]"))return
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&window.getSelection()?.isCollapsed&&!document.querySelector('details.pop[open]')&&(!document.activeElement?.matches('textarea,input,select,[contenteditable]')||dialog.current?.open===true)){e.preventDefault();open()}
    else if(e.key==='Escape'&&!dialog.current?.open){
     const menu=document.querySelector<HTMLDetailsElement>('details.pop[open]')
     if(menu){e.preventDefault();e.stopImmediatePropagation();menu.open=false;menu.querySelector('summary')?.focus()}
@@ -65,6 +65,7 @@ export function Header(){
  </div></header>
  <dialog ref={dialog} onClose={()=>setDialog(false)} className="command" aria-label="Search agents by name" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
  <div><div className="bar"><Search size={20}/><input role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" aria-activedescendant={filtered.length?'cmd-'+active:undefined} aria-label="Search agents by name" placeholder="Search agents by name" value={q} onChange={e=>{setQ(e.target.value);setActive(0)}} onKeyDown={e=>{
+ if(e.nativeEvent.isComposing)return
  if(e.key==='Enter'&&filtered[active]){dialog.current?.close();location.assign('/'+filtered[active].slug+'/')}
  if(['ArrowDown','ArrowUp'].includes(e.key)&&filtered.length){e.preventDefault();setActive(i=>(i+(e.key==='ArrowDown'?1:-1)+filtered.length)%filtered.length)}
  }}/><button onClick={()=>dialog.current?.close()} aria-label="Close search"><X size={19}/></button></div>

@@ -3,12 +3,18 @@ import {useState,useEffect,useRef} from 'react'
 import {ArrowUpRight,ChevronRight,ChevronLeft,Search,X,LayoutGrid,GitCompareArrows,Boxes,Wrench,BookOpen,ArrowLeft,Plus,ChevronDown,SlidersHorizontal} from 'lucide-react'
 import {rules,servers,categories,tools,type Rule,get,serverMatches,contribute,docs} from './catalog'
 import {categoriesIcons, Icon, Stack} from './brand'
+import {Finder} from './finder'
+import {Picker} from './session'
 import {Row,Reader} from './actions'
 
 const wide='(min-width: 980px) and (min-height: 401px)'
 export function Back({fallback='/agents/',label='All agents'}:{fallback?:string,label?:string}){
  const [previous,setPrevious]=useState('')
+ const [lost,expire]=useState(false)
+ useEffect(()=>{expire(location.hash==='#from-match')},[])
+
  useEffect(()=>{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)setPrevious(document.referrer)},[])
+ if(lost)return <p className="notice">This tab was reloaded. Your private task was cleared. <a className="textlink" href="/#find">Find my agent</a></p>
  return <a className="back" href={previous||fallback} onClick={e=>{if(previous&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();history.back()}}}><ArrowLeft size={16}/>{previous?'Back to results':label}</a>
 }
 
@@ -49,7 +55,7 @@ function SearchBar({q,change,server=false}:{q:string,change:(s:string)=>void,ser
  const input=useRef<HTMLInputElement>(null)
  const hint=server?'Filter MCP servers':'Search agents, tools, or MCP servers'
  useEffect(()=>{
-  const focus=(e:KeyboardEvent)=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName||'')){e.preventDefault();input.current?.focus()}}
+  const focus=(e:KeyboardEvent)=>{if(!e.isComposing&&!document.querySelector('details.pop[open]')&&window.getSelection()?.isCollapsed&&e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName||'')){e.preventDefault();input.current?.focus()}}
   window.addEventListener('keydown',focus);window.addEventListener('keydown',navigate)
   return ()=>{window.removeEventListener('keydown',focus);window.removeEventListener('keydown',navigate)}
  },[])
@@ -104,6 +110,17 @@ export function Desk({all=false}:{all?:boolean}){
  const [q,change]=useQuery()
  const [visible,setVisible]=useState(6),[selected,setSelected]=useState(''),[closed,setClosed]=useState(false),[active,setActive]=useState(''),[desktop,setDesktop]=useState(true)
  const [restoreScroll,setRestoreScroll]=useState(0)
+ const [finding,find]=useState(false)
+ const prior=useRef('')
+ function switchMode(next:boolean){
+  if(next===finding)return
+  if(next){
+   remember();prior.current=location.href;setRestoreScroll(snapshot().reader)
+   history.pushState({find:true},'','#find')
+  }else history.pushState({desk:{...snapshot(),reader:restoreScroll}},'',prior.current||location.pathname+location.search)
+  find(next)
+  requestAnimationFrame(()=>document.querySelector<HTMLElement>(next?'.finder textarea':'#catalog-search')?.focus({preventScroll:true}))
+ }
  const last=useRef<HTMLButtonElement|null>(null),sentinel=useRef<HTMLDivElement>(null)
  const matches=categories.map(c=>({...c,ids:c.ids.filter(id=>[get(id).title,get(id).description].some(s=>s.toLowerCase().includes(q.toLowerCase())))})).filter(c=>c.ids.length)
  const list=matches.flatMap(c=>c.ids),chosen=list.includes(selected)?selected:list[0]
@@ -116,7 +133,7 @@ export function Desk({all=false}:{all?:boolean}){
  function remember(){history.replaceState({desk:snapshot()},'',location.href)}
  function update(value:string){if(!q||!value)remember();change(value);setRestoreScroll(0);setActive('');setSelected('');setClosed(false);setVisible(6)}
  function jump(slug:string){
-  remember();change('',slug);setRestoreScroll(0)
+  if(finding)find(false);else remember();change('',slug);setRestoreScroll(0)
   setActive(slug);setVisible(categories.length);setSelected(categories.find(c=>c.slug===slug)!.ids[0]);setClosed(false)
   requestAnimationFrame(()=>{const el=document.getElementById(slug);el?.scrollIntoView();el?.focus({preventScroll:true})})
  }
@@ -134,6 +151,8 @@ export function Desk({all=false}:{all?:boolean}){
   let frame=0
   function sync(event?:Event){
    cancelAnimationFrame(frame)
+   if(location.hash==='#find'||location.hash==='#from-match'){find(true);return}
+   find(false)
    const slug=location.hash.slice(1),cat=categories.find(c=>c.slug===slug)
    const nav=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
    let saved:Resume|undefined=history.state?.desk
@@ -155,11 +174,12 @@ export function Desk({all=false}:{all?:boolean}){
  },[])
  useEffect(()=>{
   function save(){
+   if(finding)return
    const state=snapshot()
    try{sessionStorage.setItem('desk:'+location.href,JSON.stringify(state))}catch{}
   }
   function key(e:KeyboardEvent){
-   if(document.querySelector('dialog[open]'))return
+   if(finding||e.isComposing||document.querySelector('dialog[open]'))return
    if(e.key==='Escape'&&!e.defaultPrevented&&showing&&document.activeElement?.tagName!=='INPUT')close()
   }
   window.addEventListener('pagehide',save);window.addEventListener('keydown',key)
@@ -169,11 +189,16 @@ export function Desk({all=false}:{all?:boolean}){
   if(!sentinel.current||q||visible>=categories.length)return
   const io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting)setVisible(categories.length)},{rootMargin:'160px'})
   io.observe(sentinel.current);return ()=>io.disconnect()
- },[q,visible])
+ },[q,visible,finding])
  return <div className="desk"><Rail active={active} jump={jump}/><div className="workspace">
  {all&&<nav className="crumbs all-crumb" aria-label="Breadcrumb"><a href="/">Home</a><ChevronRight size={13}/>All agents</nav>}
  <div className="hero"><div><h1>{all?'All agents':'Find the right agent for the job.'}</h1>
- <SearchBar q={q} change={update}/></div><Stack/></div>
+ <div className="mode-line"><div className="segments modes" role="group" aria-label="Discovery mode">
+ <button aria-pressed={!finding} onClick={()=>switchMode(false)}>Search agents</button>
+ <button aria-pressed={finding} onClick={()=>switchMode(true)}>Find my agent</button></div><Picker/></div>
+ {!finding&&<SearchBar q={q} change={update}/>}</div><Stack/></div>
+ <Finder visible={finding} desktop={desktop} search={()=>switchMode(false)}/>
+ {!finding&&<>
  {!all&&!q&&<Strip/>}
  <div className="filters"><details className="pop"><summary className="btn"><SlidersHorizontal size={16}/>Categories<ChevronDown size={14}/></summary><div className="popup">{categories.map(c=><button key={c.slug} onClick={e=>{e.currentTarget.closest('details')!.open=false;jump(c.slug)}}>{c.name} <span>{c.ids.length}</span></button>)}</div></details><a href="/agents/tools/">Tools</a><a href="/agents/for/">Use cases</a></div>
  {q&&<div className="search-summary"><span role="status">{list.length} agent{list.length===1?'':'s'} · {toolList.length} tool{toolList.length===1?'':'s'} · {serverList.length} server{serverList.length===1?'':'s'}</span><a href="/mcp/">All MCP servers <ArrowUpRight size={14}/></a></div>}
@@ -186,6 +211,6 @@ export function Desk({all=false}:{all?:boolean}){
  {c.ids.map(id=><Row key={id} rule={get(id)} preview={select} selected={showing&&chosen===id} explained={all}/>)}</section>)}
  {!q&&visible<categories.length&&<div className="more"><button className="btn" onClick={()=>setVisible(categories.length)}>Load more <ChevronDown size={17}/></button><div ref={sentinel}/></div>}
  </div>{showing&&<Reader restoreScroll={restoreScroll} key={chosen} rule={get(chosen)} close={close}/>}</div>
- <div className="end-links"><a href={docs}><BookOpen size={17}/>New to Claude Code?</a><a href="/agents/">All {rules.length} agents</a><a href="/agents/tools/">Browse tools</a><a href="/agents/for/">Use cases</a><a href="/agents/compare/">Compare agents</a><a href={contribute}>Submit an agent <ArrowUpRight size={15}/></a></div>
+ </>}<div className="end-links"><a href={docs}><BookOpen size={17}/>New to Claude Code?</a><a href="/agents/">All {rules.length} agents</a><a href="/agents/tools/">Browse tools</a><a href="/agents/for/">Use cases</a><a href="/agents/compare/">Compare agents</a><a href={contribute}>Submit an agent <ArrowUpRight size={15}/></a></div>
  </div></div>
 }
