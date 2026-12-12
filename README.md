@@ -73,3 +73,5 @@ Try a React Native app with Supabase authentication, slow screens and a schema r
 ## Reading preferences
 
 The interface follows the system theme until you choose light or dark in the header. Browser storage keeps a manual choice across visits.
+
+Switch between platforms in the reader before copying. If clipboard access is blocked, select the visible text manually. Editing a task invalidates changes tied to the earlier brief.

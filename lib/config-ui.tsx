@@ -16,9 +16,9 @@ export function Modal({title,children,close}:{title:string,children:ReactNode,cl
 export function Disclosure(){
  return <p className="disclosure">When configured, Groq receives your task and relevant catalog details on submission. Optional Supabase search receives a query vector. Leave out secrets. Drafts clear on reload.</p>
 }
-export function Brief({value,change,submit}:{value:string,change:(v:string)=>void,submit?:()=>void}){
+export function Brief({value,change,submit,invalid}:{invalid?:boolean,value:string,change:(v:string)=>void,submit?:()=>void}){
  return <label className="brief">What do you want to accomplish?
- <textarea rows={3} maxLength={2500} placeholder="For example, improve sign-in and performance in my React Native app." value={value} onChange={e=>change(e.target.value)} autoComplete="off" onKeyDown={e=>{
+ <textarea aria-invalid={invalid||undefined} aria-describedby={invalid?'match-validation':undefined} rows={3} maxLength={2500} placeholder="For example, improve sign-in and performance in my React Native app." value={value} onChange={e=>change(e.target.value)} autoComplete="off" onKeyDown={e=>{
   if(!e.nativeEvent.isComposing&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();submit?.()}
  }}/></label>
 }

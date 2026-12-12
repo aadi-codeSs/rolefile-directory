@@ -107,7 +107,7 @@ function Reading({rule,initial,close,restoreScroll=0}:ReaderProps){
  return <section ref={panel} aria-label={close?'Prompt preview':'Agent prompt'} className={'reader '+(close?'preview':'full')}>
  <div className="filebar"><FileText size={16}/><span className="filename">{active?(data?fileName(data.piece.path):platforms[active]):rule.slug+'.md'}</span>
  {!close&&<Picker short/>}<Variant/>
- {close&&<><a className="square" href={canonical(rule.slug)} title="Open full page" aria-label="Open full page"><Maximize2 size={16}/></a><button className="square" onClick={close} aria-label="Close preview" title="Close preview"><X size={19}/></button></>}</div>
+ {close&&<><a className="square" id={'open-'+rule.slug} href={canonical(rule.slug)} title="Open full page" aria-label="Open full page"><Maximize2 size={16}/></a><button className="square" onClick={close} aria-label="Close preview" title="Close preview"><X size={19}/></button></>}</div>
  <div className="reader-head"><div className="name-line"><Title>{rule.title}</Title>
  <div className="reader-actions"><Actions rule={rule} ready={data} mode={close?'pane':'page'}/></div></div>
  <div className="tool-line"><ToolList rule={rule}/>{active&&<span className="target">{platforms[active]}</span>}{close&&<div className="mini-actions"><Actions rule={rule} ready={data} mode="icons"/></div>}</div>

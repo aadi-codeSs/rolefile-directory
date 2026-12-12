@@ -8,10 +8,15 @@ import {platforms,setupHint,type Finding} from './ports'
 import {Reader,Row} from './actions'
 
 export const wide='(min-width: 980px) and (min-height: 401px)'
-type Props={visible:boolean,search:()=>void,desktop:boolean}
-export function Finder({visible,search,desktop}:Props){
+type Props={requireAI:(missing:boolean)=>void,visible:boolean,search:()=>void,desktop:boolean}
+export function Finder({visible,search,desktop,requireAI}:Props){
  const {task,edit,active,platform,variant,revision,draftId}=useRole()
  const [result,set]=useState<{v:number,data:Finding}>(),[busy,wait]=useState(false),[problem,fail]=useState('')
+ const [invalid,validate]=useState<'task'|'platform'|null>(null)
+ useEffect(()=>{
+  if(platform&&invalid==='platform')validate(null)
+  requireAI(invalid==='platform'&&!platform&&visible)
+ },[platform,invalid,visible,requireAI])
  const [selected,choose]=useState(''),[members,team]=useState<string[]>([]),[review,show]=useState(false)
  const [full,read]=useState(''),[closed,close]=useState(false),[recovered,recover]=useState(false)
  const [position,restore]=useState(0)
@@ -22,6 +27,7 @@ export function Finder({visible,search,desktop}:Props){
  const chosen=members.flatMap(slug=>items.filter(x=>x.slug===slug))
  const open=desktop&&!closed&&!!item
  function reset(text:string){
+  validate(null)
   run.current?.abort();run.current=null;wait(false);fail('');edit(text);set(undefined);choose('');team([]);show(false);restore(0);recover(false)
  }
  useEffect(()=>{
@@ -47,7 +53,13 @@ export function Finder({visible,search,desktop}:Props){
  },[found,full,visible,open,item])
  async function submit(){
   if(run.current)return
-  if(!task.trim()||!platform){fail(!task.trim()?'Describe the task first.':'Choose an AI platform to continue.');return}
+  if(!task.trim()||!platform){
+   fail('');recover(false)
+   validate(!task.trim()?'task':'platform')
+   document.querySelector<HTMLElement>(!task.trim()?'.finder textarea':'.mode-line select')?.focus()
+   return
+  }
+  validate(null)
   const ac=new AbortController(),v=revision.current
   run.current=ac;wait(true);fail('');recover(false);variant(true);close(false);restore(0)
   try{
@@ -81,9 +93,10 @@ export function Finder({visible,search,desktop}:Props){
  if(full&&get(full))return <div className="match-read"><button className="back" id="find-back" onClick={()=>history.back()}><ArrowLeft size={16}/>Back to matches</button><Reader rule={get(full)}/></div>
  const editDraft=()=>{document.querySelector<HTMLTextAreaElement>('.finder textarea')?.focus();document.querySelector('.mode-line')?.scrollIntoView({block:'start'})}
  return <section className="finder" aria-label="Find my agent">
- <div className="task-area"><Brief value={task} change={reset} submit={submit}/>
+ <div className="task-area"><Brief invalid={invalid==='task'} value={task} change={reset} submit={submit}/>
  <div className="submit-line"><div><Disclosure/>{!!task&&<button className="textlink" onClick={()=>reset('')}>Clear task</button>}</div>
  <button className="primary find-submit" onClick={submit} disabled={busy}>{busy?<LoaderCircle className="animate-spin" size={16}/>:null}{busy?'Matching…':'Find matches'}<ArrowRight size={16}/></button></div></div>
+ {invalid&&<p className="notice input-error" id="match-validation" role="alert">{invalid==='task'?'Describe the task first.':'Choose an AI platform to continue.'}</p>}
  {recovered&&<p role="status" className="notice">Private drafts expire on reload. Enter a new task to find matches.</p>}
  {problem&&<div role="alert" className="notice">{problem} <button className="textlink" onClick={submit}>Retry</button></div>}
  {busy&&<p className="notice" role="status">Checking skills and tool requirements… <button className="textlink" onClick={()=>{run.current?.abort();run.current=null;wait(false)}}>Cancel</button></p>}

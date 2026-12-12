@@ -1,5 +1,5 @@
 'use client'
-import {useState,useEffect,useRef} from 'react'
+import {useState,useEffect,useRef,useLayoutEffect} from 'react'
 import {ArrowUpRight,ChevronRight,ChevronLeft,Search,X,LayoutGrid,GitCompareArrows,Boxes,Wrench,BookOpen,ArrowLeft,Plus,ChevronDown,SlidersHorizontal} from 'lucide-react'
 import {rules,servers,categories,tools,type Rule,get,serverMatches,contribute,docs} from './catalog'
 import {categoriesIcons, Icon, Stack} from './brand'
@@ -20,11 +20,15 @@ export function Back({fallback='/agents/',label='All agents'}:{fallback?:string,
 
 function useQuery(){
  const [query,setQuery]=useState('')
- useEffect(()=>{
+ useLayoutEffect(()=>{
   function sync(){setQuery(new URLSearchParams(location.search).get('q')||'')}
   sync();window.addEventListener('popstate',sync)
   return ()=>window.removeEventListener('popstate',sync)
  },[])
+ useLayoutEffect(()=>{
+  if(query===(new URLSearchParams(location.search).get('q')||'')&&location.hash!=='#find')
+   document.documentElement.removeAttribute('data-query-pending')
+ },[query])
  function change(q:string,hash=''){
   const u=new URL(location.href)
   if(q)u.searchParams.set('q',q);else u.searchParams.delete('q')
@@ -60,8 +64,8 @@ function SearchBar({q,change,server=false}:{q:string,change:(s:string)=>void,ser
   return ()=>{window.removeEventListener('keydown',focus);window.removeEventListener('keydown',navigate)}
  },[])
  return <div className="search" role="search"><Search size={21}/><input type="text" autoComplete="off" id="catalog-search" aria-label={hint} placeholder={hint} value={q} onChange={e=>change(e.target.value)} ref={input} onKeyDown={e=>{
- if(e.key==='Escape'&&q){e.preventDefault();change('')}
  if(e.nativeEvent.isComposing)return
+ if(e.key==='Escape'&&q){e.preventDefault();change('')}
  if(e.key==='Enter'||e.key==='ArrowDown'){const el=document.querySelector<HTMLAnchorElement>(targets);if(el){e.preventDefault();el.focus();if(e.key==='Enter')el.click()}}
  }}/>{q?<button className="square" aria-label="Clear search" onClick={()=>{change('');input.current?.focus()}}><X size={19}/></button>:<kbd>/</kbd>}</div>
 }
@@ -111,6 +115,10 @@ export function Desk({all=false}:{all?:boolean}){
  const [visible,setVisible]=useState(6),[selected,setSelected]=useState(''),[closed,setClosed]=useState(false),[active,setActive]=useState(''),[desktop,setDesktop]=useState(true)
  const [restoreScroll,setRestoreScroll]=useState(0)
  const [finding,find]=useState(false)
+ const [needsAI,requireAI]=useState(false)
+ useLayoutEffect(()=>{
+  if(finding)document.documentElement.removeAttribute('data-query-pending')
+ },[finding])
  const prior=useRef('')
  function switchMode(next:boolean){
   if(next===finding)return
@@ -195,9 +203,9 @@ export function Desk({all=false}:{all?:boolean}){
  <div className="hero"><div><h1>{all?'All agents':'Find the right agent for the job.'}</h1>
  <div className="mode-line"><div className="segments modes" role="group" aria-label="Discovery mode">
  <button aria-pressed={!finding} onClick={()=>switchMode(false)}>Search agents</button>
- <button aria-pressed={finding} onClick={()=>switchMode(true)}>Find my agent</button></div><Picker/></div>
+ <button aria-pressed={finding} onClick={()=>switchMode(true)}>Find my agent</button></div><Picker invalid={finding&&needsAI}/></div>
  {!finding&&<SearchBar q={q} change={update}/>}</div><Stack/></div>
- <Finder visible={finding} desktop={desktop} search={()=>switchMode(false)}/>
+ <Finder requireAI={requireAI} visible={finding} desktop={desktop} search={()=>switchMode(false)}/>
  {!finding&&<>
  {!all&&!q&&<Strip/>}
  <div className="filters"><details className="pop"><summary className="btn"><SlidersHorizontal size={16}/>Categories<ChevronDown size={14}/></summary><div className="popup">{categories.map(c=><button key={c.slug} onClick={e=>{e.currentTarget.closest('details')!.open=false;jump(c.slug)}}>{c.name} <span>{c.ids.length}</span></button>)}</div></details><a href="/agents/tools/">Tools</a><a href="/agents/for/">Use cases</a></div>
