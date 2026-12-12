@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "import": "node scripts/import.mjs",
+    "import": "node scripts/import.mjs && node --experimental-strip-types scripts/exports.mjs",
     "build": "npm run import && next build --webpack",
     "start": "next start",
-    "lint": "eslint app lib scripts tests",
+    "lint": "eslint app lib server scripts tests",
     "typecheck": "tsc --noEmit",
     "test": "node tests/check.mjs && node tests/browser.mjs && node tests/report.mjs",
     "test:routes": "node tests/check.mjs",
@@ -16,8 +16,11 @@
     "test:endpoints": "node tests/endpoints.mjs",
     "test:render": "node tests/render.mjs",
     "test:regression": "node tests/regression.mjs",
-    "test:audit": "npm test && npm run test:endpoints && npm run test:regression && npm run test:catalog && npm run test:render",
-    "test:catalog": "node tests/catalog-ui.mjs"
+    "test:audit": "npm test && npm run test:endpoints && npm run test:regression && npm run test:catalog && npm run test:render && npm run test:universal",
+    "test:catalog": "node tests/catalog-ui.mjs",
+    "test:exports": "python tests/exports.py",
+    "index:agents": "node --experimental-strip-types --env-file-if-exists=.env.local scripts/index.mjs",
+    "test:universal": "node --experimental-strip-types tests/provider.mjs && node tests/role-api.mjs && python tests/exports.py && node --experimental-strip-types tests/universal.mjs && python tests/team.py"
   },
   "dependencies": {
     "next": "16.2.6",

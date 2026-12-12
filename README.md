@@ -39,3 +39,7 @@ The [manifest](public/manifest.json) lists the Rolefile icons. Inspect the brows
 When checking a phone layout, open a role from a filtered list. Use Back to confirm that the same result is selected and the scroll position is restored.
 
 The [baseline](evidence/baseline/) holds independent checksums and comparison screenshots. Run `npm run test:endpoints` to check GET, HEAD, redirects and error paths.
+
+## Platform exports
+
+The [converters](lib/convert.ts) generate 996 packages for Claude Code, ChatGPT, Codex, Gemini CLI, Cursor and other models. Run `npm run test:exports` with Python 3.11+ and PyYAML to parse the files.
