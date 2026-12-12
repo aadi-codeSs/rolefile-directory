@@ -54,7 +54,7 @@ export function Actions({rule,content,mode='row'}:{rule:Rule,content?:string,mod
   const ok=task==='Copy prompt'&&feedback.endsWith('prompt copied')
   return <button className={wide?'primary':'square'} title={task} aria-label={task+' · '+rule.title} disabled={!!pending} onClick={()=>run(task)}>{pending===task?<LoaderCircle className="animate-spin" size={16}/>:ok?<Check size={16}/>:<Glyph size={16}/>}{wide&&(ok?'Copied':'Copy prompt')}</button>
  }
- return <>{mode==='row'?<><div className="rowcopy">{button('Copy prompt')}</div><details className="pop overflow-actions"><summary aria-label={'More actions for '+rule.title} className="square"><Ellipsis size={18}/></summary><div className="popup">{(['Download','Share link'] as Task[]).map(t=><button key={t} disabled={!!pending} onClick={e=>{e.currentTarget.closest('details')!.open=false;run(t)}}>{t}</button>)}<a href={'/data/rules/'+rule.slug+'.md'}>Markdown</a></div></details></>:<>
+ return <>{mode==='row'?<><div className="rowcopy">{button('Copy prompt')}</div><details className="pop overflow-actions"><summary aria-label={'More actions for '+rule.title} className="square"><Ellipsis size={18}/></summary><div className="popup">{(['Download','Share link'] as Task[]).map(t=><button key={t} disabled={!!pending} onClick={e=>{const menu=e.currentTarget.closest('details')!;menu.open=false;menu.querySelector('summary')?.focus({preventScroll:true});run(t)}}>{t}</button>)}<a href={'/data/rules/'+rule.slug+'.md'}>Markdown</a></div></details></>:<>
  {mode==='page'&&button('Copy prompt',true)}
  {mode==='pane'?button('Copy prompt',true):<>{button('Download')}{button('Share link')}<a className="square" aria-label="View Markdown" title="View Markdown" href={'/data/rules/'+rule.slug+'.md'}><FileText size={16}/></a></>}
  </>}
@@ -65,7 +65,7 @@ export function Actions({rule,content,mode='row'}:{rule:Rule,content?:string,mod
 export function Prompt({content}:{content:string}){
  return <pre tabIndex={0} aria-label="Full prompt" className="prompt"><code>{content.split('\n').map((line,i,all)=><span className={'line '+(/^(#{1,4} |[^-\s].{2,65}:$)/.test(line)?'emphasis':'')} key={i} data-n={i+1}>{line}{i+1<all.length?'\n':''}</span>)}</code></pre>
 }
-export function Reader({rule,initial,close}:{rule:Rule,initial?:string,close?:()=>void}){
+export function Reader({rule,initial,close,restoreScroll=0}:{rule:Rule,initial?:string,close?:()=>void,restoreScroll?:number}){
  const [value,setValue]=useState(initial),[error,setError]=useState(false),[attempt,retry]=useState(0)
  useEffect(()=>{
   if(initial)return
@@ -76,11 +76,12 @@ export function Reader({rule,initial,close}:{rule:Rule,initial?:string,close?:()
  },[rule.slug,initial,attempt])
  const panel=useRef<HTMLElement>(null)
  const preview=!!close
+ useEffect(()=>{const p=panel.current?.querySelector('pre');if(p&&restoreScroll)p.scrollTop=restoreScroll},[restoreScroll,value])
  useEffect(()=>{
   if(!preview)return
   const fit=()=>{
    const el=panel.current
-   if(el)el.style.setProperty('--space',Math.max(356,innerHeight-el.getBoundingClientRect().top-18)+'px')
+   if(el)el.style.setProperty('--space',Math.max(300,innerHeight-el.getBoundingClientRect().top-18)+'px')
   }
   fit()
   window.addEventListener('scroll',fit,{passive:true})
@@ -99,13 +100,13 @@ export function Reader({rule,initial,close}:{rule:Rule,initial?:string,close?:()
  {error?<div role="alert" className="load"><RotateCcw size={28}/><h3>Couldn’t load this prompt.</h3><p>Check your connection and try again.</p><button className="btn" onClick={()=>retry(x=>x+1)}>Retry</button></div>:value?<Prompt content={value}/>:<div role="status" className="load"><LoaderCircle className="animate-spin"/>Loading {rule.title}…</div>}
  </section>
 }
-export function Row({rule,selected,preview,explained=false}:{rule:Rule,selected?:boolean,preview?:(r:Rule,button:HTMLButtonElement)=>void,explained?:boolean}){
+export function Row({rule,selected,preview,explained=false}:{rule:Rule,selected?:boolean,preview?:(r:Rule,button:HTMLButtonElement,keyboard:boolean)=>void,explained?:boolean}){
  return <article data-agent={rule.slug} className={'result '+(selected?'selected ':'')+(explained?'explained':'')}>
  <div className="agent-icon"><Icon slug={rule.slug} group={rule.tags[0]} size={25}/></div>
  <div className="row-body"><h3><a id={'link-'+rule.slug} href={canonical(rule.slug)} aria-current={selected?'true':undefined}>{rule.title}</a></h3>
  <p>{rule.description}</p>
  <div className="row-foot"><ToolList rule={rule} compact/>
- {preview&&<button className="show-preview" id={'preview-'+rule.slug} aria-pressed={selected} onClick={e=>preview(rule,e.currentTarget)}>{selected?'Viewing':'Preview'}<ArrowUpRight size={14}/></button>}
+ {preview&&<button className="show-preview" id={'preview-'+rule.slug} aria-pressed={selected} onClick={e=>preview(rule,e.currentTarget,e.detail===0)}>{selected?'Viewing':'Preview'}<ArrowUpRight size={14}/></button>}
  </div></div>
  <div className="row-actions"><Actions rule={rule}/></div>
  </article>

@@ -75,11 +75,22 @@ function Compare({pair:p}:{pair:typeof pairs[number]}){
  <FAQs items={[[`How do ${a.title} and ${b.title} differ?`,a.description+' '+b.description],['Which one should I use?','Start with the task in each summary, then check whether you need any of the exclusive tools listed above.'],['Can I use both together?','Yes. Include the relevant instructions in CLAUDE.md and assign each agent a distinct part of the workflow.']]}/>
  <Links title="Related comparisons" base="agents/compare/" items={more.slice(0,5)}/><div className="end-links"><a href="/agents/compare/">All comparisons</a><a href="/agents/">All agents</a></div></>
 }
+// Keep the snapshot URL available even where the original package moved.
+const guides:Record<string,[string,string]>={
+ github:['https://github.com/github/github-mcp-server','Installation guide'],
+ sentry:['https://docs.sentry.io/product/sentry-mcp/','Installation guide'],
+ slack:['https://docs.slack.dev/ai/slack-mcp-server/','Installation guide'],
+ supabase:['https://supabase.com/docs/guides/ai-tools/mcp','Supabase MCP guide'],
+ postgresql:['https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres','Archived installation guide'],
+ 'obsidian-markdown-notes':['https://github.com/MarkusPfundstein/mcp-obsidian','Alternative Obsidian server']
+}
 function ServerDetail({server:s}:{server:Server}){
+ const [guide,label]=guides[s.slug]||[s.url,'Installation guide']
  return <><Back fallback="/mcp/" label="All MCP servers"/><div className="server-name"><Icon slug={s.slug} size={46}/><h1>{s.name}</h1></div>
- <p className="lead">{s.description}</p><a className="primary" href={s.url} target="_blank" rel="noreferrer">Installation guide <ArrowUpRight size={17}/></a>{(/modelcontextprotocol\/servers\/tree\/main\/src\/(github|postgres|sentry|slack)$/.test(s.url))&&<p className="mt-3">The original project moved this example. <a className="textlink" href={s.url.replace('/servers/','/servers-archived/')}>Archived documentation</a></p>}
- {s.url.includes('supabase-community')&&<p className="mt-3"><a className="textlink" href="https://supabase.com/docs/guides/getting-started/mcp">Supabase MCP documentation</a></p>}
- {s.url.includes('calclavia/mcp-obsidian')&&<p className="mt-3">The original link may be unavailable. <a className="textlink" href="https://github.com/MarkusPfundstein/mcp-obsidian">Alternative Obsidian server</a></p>}
+ <p className="lead">{s.description}</p><a className="primary" href={guide} target="_blank" rel="noreferrer">{label} <ArrowUpRight size={17}/></a>
+ {guide!==s.url&&<p className="mt-3">{s.slug==='obsidian-markdown-notes'?'This alternative is a different implementation. ':s.slug==='postgresql'?'This example is archived and no longer maintained. ':''}The <a className="textlink" href={s.url}>original catalog link</a> may be unavailable.
+ {s.slug==='supabase'&&<> <a className="textlink" href="https://supabase.com/docs/guides/getting-started/mcp">Getting started</a></>}
+ {['sentry','slack','github'].includes(s.slug)&&<> <a className="textlink" href={s.url.replace('/servers/','/servers-archived/')}>Archived example</a></>}</p>}
  <section className="note"><h2>Configure an MCP server</h2><p>Model Context Protocol connects Claude Code to external tools and services. Check the installation guide above for the arguments, credentials and transport required by {s.name}.</p>
  <pre>claude mcp add &lt;server-name&gt;</pre>
  <p>For a desktop client, edit <code>~/.claude/claude_desktop_config.json</code> and include the server, arguments and any required environment variables. The example below uses stdio and grants a filesystem server access to one directory.</p>

@@ -7,6 +7,25 @@ import {rules,repo,docs} from './catalog'
 import {commandScore} from './command-score'
 const main=[['Agents','/agents/'],['MCP servers','/mcp/'],['Compare','/agents/compare/']]
 const extra=[['By tool','/agents/tools/'],['Use cases','/agents/for/'],['Learn','/learn/'],['About','/about/'],['Developers','/developers/'],['Claude Code docs',docs],['Rolefile on GitHub',repo]]
+// Measure the open native disclosure against the unobstructed viewport.
+// Only the popup scrolls if neither side can fit the whole menu.
+function fitMenu(event:Event){
+ const menu=document.querySelector<HTMLDetailsElement>('details.pop[open]')
+ const popup=menu?.querySelector<HTMLElement>('.popup')
+ if(!menu||!popup||event.target===popup)return
+ const bounds=menu.getBoundingClientRect()
+ const top=Math.max(0,...Array.from(document.querySelectorAll('.top,.filters')).filter(el=>!el.contains(menu)&&getComputedStyle(el).position==='sticky').map(el=>{const b=el.getBoundingClientRect();return b.top<72?b.bottom:0}))
+ const fixed=document.querySelector('.full .reader-actions')
+ const bottom=fixed&&getComputedStyle(fixed).position==='fixed'?fixed.getBoundingClientRect().top:innerHeight
+ const below=bottom-bounds.bottom-14, above=bounds.top-top-14
+ const up=below<Math.min(420,popup.scrollHeight+2)&&above>below
+ popup.style.top=up?'auto':'calc(100% + 6px)'
+ popup.style.bottom=up?'calc(100% + 6px)':'auto'
+ popup.style.maxHeight=Math.max(56,Math.min(420,up?above:below))+'px'
+ popup.style.translate='none'
+ const box=popup.getBoundingClientRect()
+ popup.style.translate=(Math.max(8-box.left,Math.min(0,innerWidth-8-box.right)))+'px 0'
+}
 export function Header(){
  const path=usePathname()
  const dialog=useRef<HTMLDialogElement>(null)
@@ -20,6 +39,7 @@ export function Header(){
  }
  useEffect(()=>{
   function key(e:KeyboardEvent){
+   if(document.querySelector("dialog.manual[open]"))return
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}
    else if(e.key==='Escape'&&!dialog.current?.open){
     const menu=document.querySelector<HTMLDetailsElement>('details.pop[open]')
@@ -29,8 +49,9 @@ export function Header(){
   function close(e:Event){
    document.querySelectorAll<HTMLDetailsElement>('details.pop[open]').forEach(el=>{if(!el.contains(e.target as Node))el.open=false})
   }
+  document.addEventListener('toggle',fitMenu,true);window.addEventListener('resize',fitMenu);window.addEventListener('scroll',fitMenu,{passive:true})
   document.addEventListener('keydown',key,true);document.addEventListener('pointerdown',close);document.addEventListener('focusin',close)
-  return ()=>{document.removeEventListener('keydown',key,true);document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close)}
+  return ()=>{document.removeEventListener('toggle',fitMenu,true);window.removeEventListener('scroll',fitMenu);window.removeEventListener('resize',fitMenu);document.removeEventListener('keydown',key,true);document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close)}
  },[])
  useEffect(()=>{document.getElementById('cmd-'+active)?.scrollIntoView({block:'nearest'})},[active,q])
  const nav=(items:string[][])=>items.map(([name,url])=><a href={url} key={name} className={(path.startsWith('/mcp')?url==='/mcp/':path.includes('/compare')?url===main[2][1]:path==='/'||path.startsWith('/agents')?url==='/agents/':path===url)?'current':''}>{name}{url.startsWith('https')&&<ArrowUpRight size={14}/>}</a>)

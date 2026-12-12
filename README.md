@@ -35,3 +35,5 @@ After building, run `npm run test:routes` to check pages, agent order and export
 Use `npm test` in an isolated Chrome session for clipboard and download checks. It replaces the current clipboard contents.
 
 The [manifest](public/manifest.json) lists the Rolefile icons. Inspect the browser tab and home screen icon when reviewing the production build.
+
+When checking a phone layout, open a role from a filtered list. Use Back to confirm that the same result is selected and the scroll position is restored.

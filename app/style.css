@@ -234,7 +234,7 @@ footer .brand{font-size:20px;color:var(--ink)}footer img{width:25px}
  .brand{font-size:23px;gap:6px}.brand img{width:30px}
  .mobile-menu{display:block}.quick,.mobile-menu summary{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;padding:0;color:var(--ink)}
  .quick svg{width:21px;height:21px}.utilities{gap:0;margin-right:-8px}
- .popup>*{min-height:44px}.mobile-menu .popup{width:240px!important;max-height:75dvh!important}
+ .popup>*{min-height:44px}.mobile-menu .popup{width:240px!important;max-height:75dvh}
  .hero{padding:24px 0 18px}.hero h1,h1{font-size:32px;line-height:1.12;max-width:420px}
  .hero h1{max-width:350px;text-wrap:balance}
  .search{gap:9px;min-height:50px;margin-top:17px;padding-inline:12px}
@@ -283,7 +283,7 @@ footer .brand{font-size:20px;color:var(--ink)}footer img{width:25px}
  .row-body h3{font-size:15px}.hint{font-size:12px;gap:5px}.hint kbd{padding:0 3px}
  .quick,.mobile-menu summary{width:40px}
 }
-@media(max-height:580px){.top,.full .reader-head,.preview{position:static}.preview{height:78dvh;max-height:none}.rail{top:8px}.popup{max-height:45dvh!important}dialog{margin-top:4dvh}}
+@media(max-height:580px){.top,.full .reader-head{position:static}.preview{top:8px;height:calc(100dvh - 16px);max-height:var(--space,100dvh)}.rail{top:8px}.popup{max-height:45dvh}dialog{margin-top:4dvh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .remote{position:relative;display:inline-grid;place-items:center;flex-shrink:0;line-height:1}
@@ -303,3 +303,34 @@ footer .brand{font-size:20px;color:var(--ink)}footer img{width:25px}
 @media(max-width:979px){.filters{position:sticky;top:68px;background:var(--paper);z-index:16;padding-block:4px}.group{scroll-margin-top:44px}}
 @media(max-width:760px){.filters{top:58px}}
 @media(max-height:580px){.filters{position:relative;top:auto}}
+
+/* Keep controls usable with a magnified text size and on landscape phones. */
+.pop:not([open])>.popup{display:none}
+.popup{overscroll-behavior:contain}
+.tool-pop summary,.show-preview,.track a{line-height:1.5}
+.primary{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.full .reader-head{max-width:100%}
+.reader-actions,.name-line,.tool-line,.tool-pop,.filebar span{min-width:0;max-width:100%}
+.reader-actions,.filters,.buttons{flex-wrap:wrap}
+.result h3,.result p,.server-name h1,.tool-pop span,.brand,.filebar span,.match a,.filters>*{overflow-wrap:anywhere}
+.match a{max-width:100%}
+@media(max-width:760px){
+ .full .reader-actions .primary{flex:1 1 0;min-width:0;padding-inline:8px}
+ .reader-actions{justify-content:center}
+ .reader-actions .square{flex-shrink:0}
+ .full .reader-head{position:static}
+ .full .reader-actions{z-index:19}
+ h1{line-height:1.18}
+ footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+@media(max-height:400px){.split.open{display:block}.preview{display:none}}
+
+/* Popups must clear the category toolbar even when it is mid-page. */
+.result .pop[open] .popup{z-index:18}
+@media(max-width:979px) and (min-height:581px){
+ .result :is(a,button,summary),.match a{scroll-margin-top:54px}
+}
+@media(max-width:760px){
+ body:has(.full) .toast{bottom:calc(95px + env(safe-area-inset-bottom))}
+}
+.video-fallback{position:absolute;left:14px;bottom:10px;color:#334b87;font:500 14px Plex,sans-serif}
