@@ -47,3 +47,7 @@ The [converters](lib/convert.ts) generate 996 packages for Claude Code, ChatGPT,
 The [archive builder](lib/archive.ts) puts only the selected roles in a ZIP, along with a manifest, notices and a handoff guide. Downloading a file grants no permissions.
 
 Use **Original** for the catalog prompt. **Adapted** shows the exact file for the selected platform. Inspect companion files and access requirements before copying.
+
+## Match by task
+
+The [local ranker](lib/rank.ts) gives extra weight to specific terms. A TypeScript generics question can use one role, while a database and mobile review can benefit from several.
