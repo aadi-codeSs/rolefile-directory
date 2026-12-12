@@ -22,6 +22,6 @@ with ZipFile(root/'team.zip') as z:
   assert tomllib.loads(f['text'])['name']==slug
  for s in names:
   content=z.read(s)
-  assert b"I'm building a React Native" not in content and b'OPENAI_API_KEY=' not in content
+  assert b"I'm building a React Native" not in content and b'OPENAI_API_KEY=' not in content and b'GROQ_API_KEY=' not in content
  print('Verified ZIP',names)
  (root/'team-inspected.json').write_text(json.dumps({'files':names,'manifest':manifest,'crc':True,'byteMatch':True},indent=2))

@@ -1,7 +1,8 @@
 // Synthetic integration harness. No network requests are allowed.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import {docs,refresh,rules,agents} from '../server/index.ts'
+import {features} from '../server/features.ts'
+import {docs,refresh,rules,agents,retrieve} from '../server/index.ts'
 import {handle} from '../server/api.ts'
 import {mapTools} from '../lib/ports.ts'
 import {lexical} from '../lib/rank.ts'
@@ -19,7 +20,7 @@ const rows=scenarios.map(([task,status,accepted],i)=>{
  return {task,status,accepted,top3:ids.slice(0,3),relevant:hits(ids),keyword:baseline,keywordRelevant:hits(baseline),team:found.team,duplicate:ids.length-new Set(ids).size,invalid:ids.filter(s=>!agents[s])}
 })
 const ask=(overrides={},signal)=>handle(new Request('http://localhost/api/rolefile/test',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:brief,platform:'codex',...overrides}),signal}),overrides.slug?'personalize':'match')
-let failure='',sent=0,embeddings=0,updated=0,deleted=0,stored=docs.map(v=>({...v})),release
+let failure='',sent=0,groqCalls=0,updated=0,deleted=0,stored=docs.map(v=>({...v})),release
 const fixture=lexical(rules,brief).found
 global.fetch=async(url,opts)=>{
  sent++
@@ -35,24 +36,30 @@ global.fetch=async(url,opts)=>{
   const pairs=stored.map((d,i)=>({...d,similarity:1-i/200}))
   if(failure==='stale')pairs[0].content_hash='stale'
   if(failure==='missing')pairs.pop()
+  if(failure==='dimensions')pairs[0].dimensions=384
+  if(failure==='old-model')pairs[0].embedding_model='text-embedding-3-small'
   return Response.json(pairs)
  }
- assert.ok(url.startsWith('https://api.openai.com/v1/'))
+ assert.equal(url,'https://api.groq.com/openai/v1/chat/completions')
+ assert.equal(opts.headers.Authorization,'Bearer fixture')
+ groqCalls++
  if(failure==='wait')await new Promise(r=>{release=r})
  if(failure==='timeout')throw new DOMException('timeout','TimeoutError')
  if(failure==='quota')return new Response(null,{status:429})
- if(url.endsWith('/embeddings')){
-  embeddings+=body.input.length
-  return Response.json({model:body.model,data:body.input.map((_,index)=>({index,embedding:Array(failure==='dimensions'?10:1536).fill(.03)}))})
- }
- assert.equal(body.store,false)
- assert.equal(body.text.format.strict,true)
+ assert.equal(body.model,'openai/gpt-oss-20b')
+ assert.equal(body.response_format.type,'json_schema')
+ assert.equal(body.response_format.json_schema.strict,true)
+ assert.equal(body.response_format.json_schema.schema.additionalProperties,false)
+ assert.deepEqual(body.messages.map(m=>m.role),['system','user'])
+ assert.ok(!body.messages[0].content.includes(brief))
+ assert.equal(body.stream,false)
+ assert.ok(body.max_completion_tokens<=2100)
  let o
- switch(body.text.format.name){
+ switch(body.response_format.json_schema.name){
   case 'rolefile_objectives':o={objective:'Improve the mobile app',technologies:'React Native and Supabase',constraints:'Unspecified',skills:'PostgreSQL, authentication and performance',deliverables:'Architecture review'};break
   case 'rolefile_rank':{
-   const candidates=JSON.parse(body.input).candidates
-   assert.ok(candidates.length<=18&&expected.every(s=>candidates.some(c=>c.slug===s)))
+   const candidates=JSON.parse(body.messages[1].content).candidates
+   assert.ok(candidates.length<=12&&expected.every(s=>candidates.some(c=>c.slug===s)))
    o={items:structuredClone(fixture.items.slice(0,4)),team:expected,status:'match',message:''}
    if(failure==='invalid')o.items[0].slug='made-up-agent'
    if(failure==='duplicate')o.items[1]=o.items[0]
@@ -66,15 +73,27 @@ global.fetch=async(url,opts)=>{
    break
   default:throw Error('unexpected request')
  }
- return Response.json({status:'completed',output:[{content:[failure==='refusal'?{type:'refusal'}:{type:'output_text',text:JSON.stringify(o)}]}]})
+ return Response.json({choices:[{finish_reason:failure==='truncated'?'length':'stop', message:failure==='refusal'?{refusal:'declined'}:{role:'assistant',content:JSON.stringify(o)}}]})
 }
-process.env.OPENAI_API_KEY=''
+Object.assign(process.env,{GROQ_MODEL:'',GROQ_API_KEY:'',SUPABASE_URL:'',SUPABASE_SERVICE_ROLE_KEY:'',OPENAI_API_KEY:'unused-fixture'})
 check('No inference when unconfigured',(await (await ask()).json()).source==='local'&&sent===0)
-Object.assign(process.env,{OPENAI_API_KEY:'fixture',SUPABASE_URL:'https://unit.invalid',SUPABASE_SERVICE_ROLE_KEY:'test-only'})
-check('Index is idempotent',(await refresh()).unchanged===166&&embeddings===0)
+check('Do not send pasted keys',(await ask({task:'gsk_'+'a'.repeat(48)})).status===400&&sent===0)
+const sample=features('React Native and Supabase')
+check('Local skill vector is normalized and reproducible',sample.length===1536&&Math.abs(Math.hypot(...sample)-1)<1e-8&&sample.join()===features('React Native and Supabase').join())
+const results=await retrieve('TypeScript generics and type safety',new AbortController().signal)
+check('Entire local index without network',results.length===166&&results.slice(0,5).some(r=>r.slug==='typescript-pro')&&sent===0)
+process.env.GROQ_API_KEY='fixture'
+const standalone=await (await ask()).json()
+check('Groq only, no database or other endpoints',standalone.source==='ai'&&groqCalls===2&&sent===2)
+const solo=await (await ask({slug:expected[0]})).json()
+check('Groq only personalization',solo.personalized&&sent===3&&groqCalls===3)
+process.env.GROQ_API_KEY=''
+Object.assign(process.env,{SUPABASE_URL:'https://unit.invalid',SUPABASE_SERVICE_ROLE_KEY:'test-only'})
+check('Index is idempotent',(await refresh()).unchanged===166&&groqCalls===3)
 stored[0].content_hash='old';stored.push({...stored[0],slug:'obsolete'})
-check('Changed only indexing',(await refresh()).indexed===1&&updated===1&&deleted===1&&embeddings===1)
+check('Changed only indexing',(await refresh()).indexed===1&&updated===1&&deleted===1&&groqCalls===3)
 stored=docs
+process.env.GROQ_API_KEY='fixture'
 const response=await ask()
 assert.match(response.headers.get('Cache-Control'),/private, no-store/)
 const ranked=await response.json()
@@ -83,7 +102,7 @@ const custom=await (await ask({slug:expected[0]})).json()
 const standard=JSON.parse(fs.readFileSync('public/data/exports/1.0.0/mobile-developer/codex.json'))
 assert.deepEqual(custom.capabilities,standard.capabilities)
 check('Safe personalized package',custom.personalized&&custom.files[0].text.includes('Verify expired sessions.')&&!JSON.stringify(custom).includes(brief))
-for(failure of ['stale','missing','dimensions','disconnected','timeout','quota','invalid','duplicate','claim','malformed','refusal']){
+for(failure of ['stale','missing','dimensions','old-model','disconnected','truncated','timeout','quota','invalid','duplicate','claim','malformed','refusal']){
  const data=await (await ask()).json()
  check('Provider '+failure,data.source==='local'&&(failure==='refusal'?data.status==='none':!!data.note))
 }
@@ -99,5 +118,5 @@ failure='quota'
 for(let i=0;i<25;i++)if((await ask()).status===429)break
 const quota=await ask()
 check('Rate limit and retry delay',quota.status===429&&quota.headers.has('retry-after'))
-fs.writeFileSync('evidence/provider.json',JSON.stringify({kind:'Offline ranking and mocked HTTP integrations. No live model measurements.',rows,checks},null,2))
+fs.writeFileSync('evidence/provider.json',JSON.stringify({kind:'Local feature vectors and mocked Groq and Supabase HTTP. No live model measurements.',rows,checks},null,2))
 console.log('Fixture checks',checks.length,'local scenarios',rows.length,'accepted top three hits',rows.reduce((a,b)=>a+b.relevant,0),'keyword',rows.reduce((a,b)=>a+b.keywordRelevant,0))

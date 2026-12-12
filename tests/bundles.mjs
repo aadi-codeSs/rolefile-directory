@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {start} from './server.mjs'
 import {brief} from './evaluation.mjs'
 import assert from 'node:assert/strict'
-for(const k of ['OPENAI_API_KEY','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY'])process.env[k]=''
+for(const k of ['GROQ_API_KEY','OPENAI_API_KEY','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY'])process.env[k]=''
 const {url,close}=await start()
 const browser=await chromium.launch({channel:'chrome'})
 const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true})

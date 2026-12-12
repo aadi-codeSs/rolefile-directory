@@ -63,3 +63,5 @@ Use `npm run test:universal` for provider fixtures and browser coverage. The arc
 ## Optional Groq setup
 
 Set `GROQ_API_KEY` in `.env.local` and restart to enable AI ranking and personalization. Local text features let you use the catalog without an embedding API.
+
+Test unavailable providers with `node --experimental-strip-types tests/provider.mjs`. Confirm that keyword results remain clearly labeled when AI ranking is unavailable.
