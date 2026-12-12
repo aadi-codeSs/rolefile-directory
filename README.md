@@ -43,3 +43,5 @@ The [baseline](evidence/baseline/) holds independent checksums and comparison sc
 ## Platform exports
 
 The [converters](lib/convert.ts) generate 996 packages for Claude Code, ChatGPT, Codex, Gemini CLI, Cursor and other models. Run `npm run test:exports` with Python 3.11+ and PyYAML to parse the files.
+
+The [archive builder](lib/archive.ts) puts only the selected roles in a ZIP, along with a manifest, notices and a handoff guide. Downloading a file grants no permissions.
