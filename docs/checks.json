@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-12",
+  "build": "wd9gsgzXwG1ZprE9e_7Yg",
+  "runtime": "Node 25.2.1",
+  "browser": "159.0.8154.58",
+  "qa": [
+    [
+      "Production build",
+      "Compile and pre-render",
+      "439 of 439 static outputs, type checks and lint passed",
+      "Pass"
+    ],
+    [
+      "Catalog and links",
+      "Every declared public route and internal target",
+      "432 pages, 266 ordered groups, 603 targets, 0 broken internal links",
+      "Pass"
+    ],
+    [
+      "GET and HEAD",
+      "Assets, data, redirects, slash variants and missing routes",
+      "5,968 checks across 2,984 paths, 0 failures",
+      "Pass"
+    ],
+    [
+      "Optional aliases",
+      "Use a clean copy and enable the alternate API routes",
+      "1,358 GET and HEAD checks and 21 POST handler cases. Both builds generated identical package hashes",
+      "Pass"
+    ],
+    [
+      "Search, keyboard and navigation",
+      "Correct result, focus, scroll and return",
+      "26 browser scenarios, 12 regression checks, 211 catalog interactions",
+      "Fixed"
+    ],
+    [
+      "Original files",
+      "Preserve source content and real clipboard output",
+      "333 baseline files unchanged, 166 agents copied and downloaded",
+      "Pass"
+    ],
+    [
+      "Platform exports",
+      "Parse every standard configuration",
+      "996 packages and 1,192 component files. 33 interaction checks per theme",
+      "Pass"
+    ],
+    [
+      "Theme controls",
+      "Apply before paint, follow OS, remember a manual choice, survive blocked storage",
+      "133 theme and interaction assertions, 0 page errors",
+      "Pass"
+    ],
+    [
+      "Responsive layouts",
+      "Reflow without clipped controls or page overflow",
+      "432 pages \u00d7 5 widths \u00d7 2 themes, 4,320 rendered views. Large text tested on 10 templates",
+      "Fixed"
+    ],
+    [
+      "Contrast and accessibility",
+      "Readable text, controls and keyboard focus",
+      "110 token pairs and 87 axe scans, 0 reported violations",
+      "Pass"
+    ],
+    [
+      "Match and personalize",
+      "Validate requests and keep drafts private",
+      "21 local HTTP cases and 50 offline fixture checks",
+      "Fixed"
+    ],
+    [
+      "Connected services",
+      "Synthetic, explicit submission only",
+      "4 live Supabase queries, 166 vectors verified. Groq matching and personalization each returned HTTP 200",
+      "Pass"
+    ],
+    [
+      "Team download",
+      "Open ZIPs and compare bytes",
+      "6 mobile ZIPs, 48 files. Live Codex team ZIP with 4 agents and 7 verified files",
+      "Pass"
+    ]
+  ],
+  "live": {
+    "match": 200,
+    "personalize": 200,
+    "source": "ai",
+    "team": [
+      "mobile-developer",
+      "auth-integration-engineer",
+      "postgres-pro",
+      "performance-engineer"
+    ],
+    "verifiedFiles": 7,
+    "supabaseVectors": 166
+  },
+  "axeScans": 87,
+  "samples": [
+    {
+      "tag": "dark-1440",
+      "theme": "dark",
+      "cls": 3.443909947273663e-05,
+      "results": 1,
+      "query": "typescript pro"
+    },
+    {
+      "tag": "dark-375",
+      "theme": "dark",
+      "cls": 0,
+      "results": 1,
+      "query": "typescript pro"
+    },
+    {
+      "tag": "dark-768",
+      "theme": "dark",
+      "cls": 1.9070226699113846e-05,
+      "results": 1,
+      "query": "typescript pro"
+    },
+    {
+      "tag": "light-1440",
+      "theme": "light",
+      "cls": 3.4890006108539096e-05,
+      "results": 1,
+      "query": "typescript pro"
+    },
+    {
+      "tag": "light-375",
+      "theme": "light",
+      "cls": 0,
+      "results": 1,
+      "query": "typescript pro"
+    },
+    {
+      "tag": "light-768",
+      "theme": "light",
+      "cls": 1.9070226699113846e-05,
+      "results": 1,
+      "query": "typescript pro"
+    }
+  ],
+  "pending": [
+    "Physical phones and native screen readers",
+    "Safari and Firefox",
+    "External playback, remote links and target client execution",
+    "Field performance"
+  ]
+}
