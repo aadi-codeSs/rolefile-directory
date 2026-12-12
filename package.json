@@ -12,7 +12,12 @@
     "test": "node tests/check.mjs && node tests/browser.mjs && node tests/report.mjs",
     "test:routes": "node tests/check.mjs",
     "test:browser": "node tests/browser.mjs",
-    "test:report": "node tests/report.mjs"
+    "test:report": "node tests/report.mjs",
+    "test:endpoints": "node tests/endpoints.mjs",
+    "test:render": "node tests/render.mjs",
+    "test:regression": "node tests/regression.mjs",
+    "test:audit": "npm test && npm run test:endpoints && npm run test:regression && npm run test:catalog && npm run test:render",
+    "test:catalog": "node tests/catalog-ui.mjs"
   },
   "dependencies": {
     "next": "16.2.6",

@@ -37,3 +37,5 @@ Use `npm test` in an isolated Chrome session for clipboard and download checks. 
 The [manifest](public/manifest.json) lists the Rolefile icons. Inspect the browser tab and home screen icon when reviewing the production build.
 
 When checking a phone layout, open a role from a filtered list. Use Back to confirm that the same result is selected and the scroll position is restored.
+
+The [baseline](evidence/baseline/) holds independent checksums and comparison screenshots. Run `npm run test:endpoints` to check GET, HEAD, redirects and error paths.

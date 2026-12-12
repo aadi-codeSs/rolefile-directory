@@ -84,7 +84,7 @@ const report=[
  ...signals.map(x=>'- Local '+x.view+' Chrome sample — LCP '+Math.round(x.lcp)+' ms, CLS '+x.cls.toFixed(4)+'.'),'',
  'These are individual local samples with third-party requests blocked. Field LCP, CLS and INP percentiles remain unavailable.','',
  '## External destinations','',
- 'Read-only checks retrieved '+external.filter(x=>x.outcome==='retrieved').length+' of '+external.length+' external destinations or their repository documentation. Four historical server READMEs and the original Obsidian project returned 404 on repository checks. Original destinations remain visible alongside six recovery links. Four YouTube watch pages and the old Supabase package route could not be confirmed. Embedded playback and remote image availability are unverified.','',
+ 'Read-only checks retrieved '+external.filter(x=>x.outcome==='retrieved').length+' of '+external.length+' external destinations or their repository documentation. Four historical server READMEs and the original Obsidian project returned 404 on repository checks. Six server pages now lead with a current guide, an archive or a clearly identified alternative. Each original destination is still marked and available. Four YouTube watch pages and the old Supabase package route could not be confirmed. Embedded playback and remote image availability are unverified.','',
  ...external.filter(x=>x.outcome!=='retrieved').map(x=>'- '+x.outcome+' — '+x.url),'',
  '## Browser scenarios','',...cases.map(x=>'- '+(x.pass?'PASS':'FAIL')+' — '+x.description+(x.error?' — '+x.error:'')),'',
  '## Reproduction','',
