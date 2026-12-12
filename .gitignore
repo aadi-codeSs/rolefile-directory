@@ -1,0 +1,23 @@
+# Private settings and local builds
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+next-env.d.ts
+work/
+outputs/
+*.log
+*.tsbuildinfo
+*.sqlite*
+
+# The import regenerates both trees from the pinned snapshot.
+/generated/
+/public/data/
+
+# Preserve the independent fixtures, keep per-run reports local.
+/evidence/*
+!/evidence/baseline/
+!/evidence/external.json
+/Rolefile-*.html
+/Rolefile-Coverage.md

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+snapshot/** -text
+*.cmd text eol=crlf
+*.ttf binary
+*.ico binary
+public/data/** -text
+*.png binary
+*.woff2 binary
