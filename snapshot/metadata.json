@@ -1,0 +1,483 @@
+{
+  "servers": [
+    {
+      "name": "Upstash",
+      "url": "https://github.com/upstash/mcp-server",
+      "description": "Model Context Protocol (MCP) is a new, standardized protocol for managing context between large language models (LLMs) and external systems. In this repository, we provide an installer as well as an MCP Server for Upstash Developer API's.",
+      "logo": "https://avatars.githubusercontent.com/u/74989412?s=200&v=4"
+    },
+    {
+      "name": "SettleMint",
+      "url": "https://console.settlemint.com/documentation/building-with-settlemint/dev-tools/mcp",
+      "description": "Leverage SettleMint's Model Context Protocol server to seamlessly interact with enterprise blockchain infrastructure. Build, deploy, and manage smart contracts through AI-powered assistants, streamlining your blockchain development workflow for maximum efficiency.",
+      "logo": "https://console.settlemint.com/android-chrome-512x512.png"
+    },
+    {
+      "name": "PostgreSQL",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres",
+      "description": "A Model Context Protocol server that provides read-only access to PostgreSQL databases. This server enables LLMs to inspect database schemas and execute read-only queries.",
+      "logo": "https://cdn.brandfetch.io/idjSeCeMle/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Supabase",
+      "url": "https://github.com/supabase-community/mcp-supabase/tree/main/packages/mcp-server-postgrest",
+      "description": "This is an MCP server for PostgREST. It allows LLMs perform database queries and operations on Postgres databases via PostgREST.",
+      "logo": "https://cdn.brandfetch.io/idsSceG8fK/w/436/h/449/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Prisma",
+      "url": "https://github.com/prisma/mcp",
+      "description": "Gives LLMs the ability to manage Prisma Postgres databases (e.g. spin up new databases and run migrations or queries)",
+      "logo": "https://cdn.brandfetch.io/idBBE3_R9e/idI_xi9A1U.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Figma",
+      "url": "https://github.com/GLips/Figma-Context-MCP",
+      "description": "Proivde coding agents with design data direct from Figma for far more accurate design implementations in one-shot.",
+      "logo": "https://cdn.brandfetch.io/idZHcZ_i7F/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Convex",
+      "url": "https://docs.convex.dev/ai/using-cursor#setup-the-convex-mcp-server",
+      "description": "Cursor, the AI code editor, makes it easy to write and maintain apps built with Convex. Let's walk through how to setup Cursor for the best possible results with Convex.",
+      "logo": "https://pbs.twimg.com/profile_images/1886599096636694528/0Y8VYt94_400x400.png"
+    },
+    {
+      "name": "Vercel",
+      "url": "https://github.com/nganiet/mcp-vercel",
+      "description": "Integrates with Vercel's serverless infrastructure to provide a lightweight endpoint for AI model interactions and tasks like chatbots, content generation, and data analysis.",
+      "logo": "https://cdn.brandfetch.io/idDpCfN4VD/theme/light/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Sentry",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/sentry",
+      "description": "A Model Context Protocol server for retrieving and analyzing issues from Sentry.io. This server provides tools to inspect error reports, stacktraces, and other debugging information from your Sentry account.",
+      "logo": "https://cdn.brandfetch.io/idag_928SW/theme/light/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Axiom",
+      "url": "https://github.com/axiomhq/mcp-server-axiom",
+      "description": "Query and analyze logs, traces, and event data using natural language",
+      "logo": "https://cdn.brandfetch.io/ids3R5NX-p/theme/light/logo.svg"
+    },
+    {
+      "name": "Slack",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/slack",
+      "description": "MCP Server for the Slack API, enabling Claude to interact with Slack workspaces.",
+      "logo": "https://cdn.brandfetch.io/idJ_HhtG0Z/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://github.com/cloudflare/mcp-server-cloudflare",
+      "description": "Deploy and manage resources on the Cloudflare developer platform",
+      "logo": "https://cdn.brandfetch.io/idJ3Cg8ymG/idASSo3XVu.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "E2B",
+      "url": "https://github.com/e2b-dev/mcp-server",
+      "description": "Execute code in secure cloud sandboxes",
+      "logo": "https://cdn.brandfetch.io/id8E4Bu5Zl/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Obsidian Markdown Notes",
+      "url": "https://github.com/calclavia/mcp-obsidian",
+      "description": "Read and search through Markdown notes in Obsidian vaults",
+      "logo": "https://cdn.brandfetch.io/idGpyxH_Fa/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Raygun",
+      "url": "https://github.com/MindscapeHQ/mcp-server-raygun",
+      "description": "Access crash reporting and monitoring data",
+      "logo": "https://cdn.brandfetch.io/idXlCTTXd-/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Github",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/github",
+      "description": "This server provides integration with Github's issue tracking system through MCP, allowing LLMs to interact with Github issues.",
+      "logo": "https://cdn.brandfetch.io/idZAyF9rlg/theme/light/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B"
+    },
+    {
+      "name": "Parallel Search",
+      "url": "https://docs.parallel.ai/integrations/mcp/search-mcp",
+      "description": "An optional hosted search MCP at https://search.parallel.ai/mcp. Users must explicitly opt in before using it; user-provided search objectives, search queries, and requested URLs are sent to Parallel."
+    }
+  ],
+  "tutorials": [
+    {
+      "title": "Introducing Claude Code",
+      "description": "Official introduction from Anthropic. Claude Code lets developers delegate substantial engineering tasks to Claude directly from their terminal. Watch Claude explain projects, add features, create tests, and fix errors.",
+      "url": "https://www.youtube.com/embed/AJpK3YTTKZ4",
+      "author": {
+        "name": "Anthropic",
+        "image": "https://yt3.googleusercontent.com/ux-GXUpB4PkI-qXVOpj9gGEiCkytT0Q78ka4srlxOm_Y3m1gEh5qy8Vu6vTjGSDztMT0NybtC7I=s160-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "title": "Claude Code Tutorial for Beginners",
+      "description": "Learn how to install Claude Code on Mac or Windows, connect it to VS Code, build your first app, structure prompts effectively, and use Plan mode like a senior engineer.",
+      "url": "https://www.youtube.com/embed/eMZmDH3T2bY",
+      "author": {
+        "name": "Kevin Stratvert",
+        "image": "https://yt3.googleusercontent.com/ytc/AIdro_lr4ES_dIDpNgSSrKh-AibkIGYafS2IaX2D1aA_8j_-QeIG=s160-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "title": "Claude Code Tutorial #1 - Introduction & Setup",
+      "description": "Learn how to harness Claude Code within your development workflow, including how to install, setup a new project, add context, use MCP servers, and create subagents.",
+      "url": "https://www.youtube.com/embed/SUysp3sJHbA",
+      "author": {
+        "name": "Net Ninja",
+        "image": "https://yt3.googleusercontent.com/ytc/AIdro_mk2Ex-8sW03SBlBX7D1EC5skH0kv9rS3rU9IXq2I-q2Zg=s160-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "title": "Claude Code for Absolute Beginners: Step-by-Step Tutorial",
+      "description": "Bring Claude Code directly to your computer—no engineering degree required. Learn to automate tasks, organize files, create custom AI agents, and boost productivity.",
+      "url": "https://www.youtube.com/embed/v1ynWeHhzXs",
+      "author": {
+        "name": "Allie K Miller",
+        "image": "https://yt3.googleusercontent.com/ytc/AIdro_n0zGbBf_0Edix4Mf35YPQ-7fK5gXSzdGDR5loPNB_lqw=s160-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "title": "The Only Claude Code Guide You'll Ever Need (Opus 4.5)",
+      "description": "Complete beginner's guide to Claude Code with full end-to-end workflow. Master Claude Code from setup to building complex applications.",
+      "url": "https://www.youtube.com/embed/UVJXh57MgI0",
+      "author": {
+        "name": "Alex Finn",
+        "image": "https://yt3.googleusercontent.com/-f755CqfJVpDAZZCQU5b_-9OVVDsqFoW8aSV9sOgGp4VfBx-AJR62Q4j-OmoO-muAw1LqE-vEA=s160-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "title": "Claude Code Skills: Building AI Agent Teams",
+      "description": "Learn how to use Claude Code Skills, a special type of markdown file, to enhance Claude Code's abilities and build general agents tailored to various business needs.",
+      "url": "https://www.youtube.com/embed/OdtGN27LchE",
+      "author": {
+        "name": "Riley Brown",
+        "image": "https://yt3.googleusercontent.com/Cm_AOGXEC3TYdp2iOXTUj07zgqBkCMJjh4C-0iD0DJOALbMb-D2tz9fJ2e-EDE5DJnJCnd3PaA=s160-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "title": "5 Simple Claude Code Workflows You Must Have",
+      "description": "Essential Claude Code workflows for beginners. Learn the key patterns and techniques to work 30% faster with AI-assisted development.",
+      "url": "https://www.youtube.com/embed/yAslhELtKEg",
+      "author": {
+        "name": "David Ondrej",
+        "image": "https://yt3.googleusercontent.com/Ksq0cOgKhbOuQMtIAjJlmrHSIDNbqmLtwosJNUZUuEZwNR3bc_W8l8Ve_xulQNidyb7dxqffyYI=s160-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "title": "Claude Code Setup That Actually Works | Full Tutorial 2025",
+      "description": "Master Claude Code with a complete, professional guide covering full setup, install, workflow, and how to build custom AI agents with multi-agent capabilities.",
+      "url": "https://www.youtube.com/embed/P-5bWpUbO60",
+      "author": {
+        "name": "Eric Tech",
+        "image": "https://yt3.googleusercontent.com/-fAZCNoiUQ0xrOaqyCUPXW4MRRTNbJyWSN-KFzFSJlWNrl36J0h5EwfMKJi3GaNY0A5Ml1mLbS0=s160-c-k-c0x00ffffff-no-rj"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "API Development",
+      "slug": "api-development",
+      "title": "Claude Code Agents for API Development",
+      "description": "Build robust REST and GraphQL APIs with Claude Code sub-agents. Get expert help with endpoint design, authentication, validation, and documentation.",
+      "keywords": [
+        "REST API",
+        "GraphQL",
+        "API design",
+        "authentication",
+        "endpoints"
+      ],
+      "relatedCategories": [
+        "core-development",
+        "infrastructure"
+      ]
+    },
+    {
+      "name": "Testing Automation",
+      "slug": "testing-automation",
+      "title": "Claude Code Agents for Test Automation",
+      "description": "Automate testing with Claude Code sub-agents. Write unit tests, integration tests, E2E tests, and implement comprehensive test coverage.",
+      "keywords": [
+        "unit testing",
+        "integration testing",
+        "E2E testing",
+        "test automation",
+        "coverage"
+      ],
+      "relatedCategories": [
+        "quality-security"
+      ]
+    },
+    {
+      "name": "Security Audit",
+      "slug": "security-audit",
+      "title": "Claude Code Agents for Security Auditing",
+      "description": "Perform security audits with Claude Code sub-agents. Find vulnerabilities, implement security best practices, and ensure compliance.",
+      "keywords": [
+        "security audit",
+        "vulnerability scanning",
+        "OWASP",
+        "compliance",
+        "security review"
+      ],
+      "relatedCategories": [
+        "quality-security"
+      ]
+    },
+    {
+      "name": "Code Review",
+      "slug": "code-review",
+      "title": "Claude Code Agents for Code Review",
+      "description": "Get thorough code reviews with Claude Code sub-agents. Improve code quality, catch bugs, and enforce best practices.",
+      "keywords": [
+        "code review",
+        "code quality",
+        "best practices",
+        "bug detection",
+        "code standards"
+      ],
+      "relatedCategories": [
+        "quality-security",
+        "developer-experience"
+      ]
+    },
+    {
+      "name": "Data Pipeline",
+      "slug": "data-pipeline",
+      "title": "Claude Code Agents for Data Pipelines",
+      "description": "Build data pipelines with Claude Code sub-agents. ETL processes, data transformation, and data warehouse management.",
+      "keywords": [
+        "ETL",
+        "data pipeline",
+        "data transformation",
+        "data warehouse",
+        "data engineering"
+      ],
+      "relatedCategories": [
+        "data-ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "name": "Frontend Development",
+      "slug": "frontend-development",
+      "title": "Claude Code Agents for Frontend Development",
+      "description": "Build modern frontends with Claude Code sub-agents. React, Vue, Angular, and other frameworks with best practices.",
+      "keywords": [
+        "React",
+        "Vue",
+        "Angular",
+        "frontend",
+        "UI development"
+      ],
+      "relatedCategories": [
+        "core-development",
+        "language-specialists"
+      ]
+    },
+    {
+      "name": "Mobile Development",
+      "slug": "mobile-development",
+      "title": "Claude Code Agents for Mobile Development",
+      "description": "Develop mobile apps with Claude Code sub-agents. React Native, Flutter, iOS, and Android development assistance.",
+      "keywords": [
+        "React Native",
+        "Flutter",
+        "iOS",
+        "Android",
+        "mobile development"
+      ],
+      "relatedCategories": [
+        "core-development",
+        "specialized-domains"
+      ]
+    },
+    {
+      "name": "Database Design",
+      "slug": "database-design",
+      "title": "Claude Code Agents for Database Design",
+      "description": "Design databases with Claude Code sub-agents. Schema design, query optimization, and database administration.",
+      "keywords": [
+        "database design",
+        "SQL",
+        "schema",
+        "query optimization",
+        "database admin"
+      ],
+      "relatedCategories": [
+        "data-ai",
+        "infrastructure"
+      ]
+    },
+    {
+      "name": "Performance Optimization",
+      "slug": "performance-optimization",
+      "title": "Claude Code Agents for Performance Optimization",
+      "description": "Optimize performance with Claude Code sub-agents. Profiling, caching, load optimization, and Core Web Vitals.",
+      "keywords": [
+        "performance",
+        "optimization",
+        "profiling",
+        "caching",
+        "Core Web Vitals"
+      ],
+      "relatedCategories": [
+        "quality-security",
+        "infrastructure"
+      ]
+    },
+    {
+      "name": "Documentation",
+      "slug": "documentation",
+      "title": "Claude Code Agents for Documentation",
+      "description": "Create documentation with Claude Code sub-agents. API docs, README files, technical writing, and code comments.",
+      "keywords": [
+        "documentation",
+        "API docs",
+        "technical writing",
+        "README",
+        "code comments"
+      ],
+      "relatedCategories": [
+        "developer-experience"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "name": "Core Development",
+      "slug": "core-development",
+      "description": "Essential Claude Code sub-agents for frontend, backend, and full-stack development. Build web applications, APIs, and services with expert AI assistance.",
+      "keywords": [
+        "frontend development",
+        "backend development",
+        "full-stack",
+        "web development",
+        "API development"
+      ],
+      "icon": "code"
+    },
+    {
+      "name": "Language Specialists",
+      "slug": "language-specialists",
+      "description": "Expert Claude Code sub-agents specialized in Python, TypeScript, Rust, Go, Java, and 20+ programming languages. Get language-specific best practices and idiomatic code.",
+      "keywords": [
+        "Python",
+        "TypeScript",
+        "Rust",
+        "Go",
+        "Java",
+        "programming languages"
+      ],
+      "icon": "languages"
+    },
+    {
+      "name": "Infrastructure",
+      "slug": "infrastructure",
+      "description": "DevOps, cloud infrastructure, and deployment sub-agents for Claude Code. Manage AWS, Docker, Kubernetes, CI/CD pipelines, and infrastructure as code.",
+      "keywords": [
+        "DevOps",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "infrastructure"
+      ],
+      "icon": "server"
+    },
+    {
+      "name": "Quality & Security",
+      "slug": "quality-security",
+      "description": "Testing, code review, and security-focused Claude Code sub-agents. Ensure code quality, find vulnerabilities, and implement security best practices.",
+      "keywords": [
+        "testing",
+        "code review",
+        "security",
+        "code quality",
+        "vulnerability scanning"
+      ],
+      "icon": "shield"
+    },
+    {
+      "name": "Data & AI",
+      "slug": "data-ai",
+      "description": "Machine learning, data science, and AI-focused Claude Code sub-agents. Build ML pipelines, analyze data, and integrate AI capabilities.",
+      "keywords": [
+        "machine learning",
+        "data science",
+        "AI",
+        "data analysis",
+        "ML pipelines"
+      ],
+      "icon": "brain"
+    },
+    {
+      "name": "Developer Experience",
+      "slug": "developer-experience",
+      "description": "Developer tooling and productivity sub-agents for Claude Code. Improve documentation, manage dependencies, and enhance your development workflow.",
+      "keywords": [
+        "developer tools",
+        "documentation",
+        "productivity",
+        "DX",
+        "workflow"
+      ],
+      "icon": "tool"
+    },
+    {
+      "name": "Specialized Domains",
+      "slug": "specialized-domains",
+      "description": "Domain-specific Claude Code sub-agents for gaming, blockchain, embedded systems, and other specialized areas. Get expert assistance in niche technologies.",
+      "keywords": [
+        "gaming",
+        "blockchain",
+        "embedded systems",
+        "IoT",
+        "specialized development"
+      ],
+      "icon": "puzzle"
+    },
+    {
+      "name": "Business & Product",
+      "slug": "business-product",
+      "description": "Product management, business logic, and analytics sub-agents for Claude Code. Build business applications, implement product features, and analyze metrics.",
+      "keywords": [
+        "product management",
+        "business logic",
+        "analytics",
+        "metrics",
+        "business applications"
+      ],
+      "icon": "briefcase"
+    },
+    {
+      "name": "Meta Orchestration",
+      "slug": "meta-orchestration",
+      "description": "Workflow orchestration and multi-agent coordination sub-agents for Claude Code. Manage complex workflows, coordinate multiple agents, and automate processes.",
+      "keywords": [
+        "orchestration",
+        "workflow",
+        "multi-agent",
+        "automation",
+        "coordination"
+      ],
+      "icon": "workflow"
+    },
+    {
+      "name": "Research & Analysis",
+      "slug": "research-analysis",
+      "description": "Research, analysis, and investigation sub-agents for Claude Code. Conduct code research, analyze patterns, and generate insights from codebases.",
+      "keywords": [
+        "code research",
+        "analysis",
+        "investigation",
+        "patterns",
+        "insights"
+      ],
+      "icon": "search"
+    }
+  ],
+  "config": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-filesystem\",\n        \"/path/to/allowed/files\"\n      ]\n    }\n  }\n}"
+}

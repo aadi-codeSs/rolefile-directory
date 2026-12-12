@@ -1,0 +1,187 @@
+{
+  "upstash": [
+    "simple-icons/simple-icons",
+    "icons/upstash.svg",
+    "accdfd63018cbf1410590733b515f6b1c3085a1c"
+  ],
+  "postgresql": [
+    "devicons/devicon",
+    "icons/postgresql/postgresql-original.svg",
+    "4656cb79adde771d6eb3bf58647f4e82e89e083b"
+  ],
+  "supabase": [
+    "devicons/devicon",
+    "icons/supabase/supabase-original.svg",
+    "b61999ca33fdfe3e26d3eae47d2481f15895c2d8"
+  ],
+  "prisma": [
+    "devicons/devicon",
+    "icons/prisma/prisma-original.svg",
+    "85f9707808f38a4edccee744cf4653f84e977ba4"
+  ],
+  "figma": [
+    "devicons/devicon",
+    "icons/figma/figma-original.svg",
+    "b3edc6d4578de06d08f87ce98b6f964c3c780b2c"
+  ],
+  "vercel": [
+    "devicons/devicon",
+    "icons/vercel/vercel-original.svg",
+    "0a925e088612945ac2aac5796c32d7aa086c7d7b"
+  ],
+  "sentry": [
+    "devicons/devicon",
+    "icons/sentry/sentry-original.svg",
+    "3c92f9b2f8827e04d3ae75695ecb008a24a46954"
+  ],
+  "slack": [
+    "devicons/devicon",
+    "icons/slack/slack-original.svg",
+    "7339449e5f61e7065c43b0cb517b8da2b78beb1f"
+  ],
+  "cloudflare": [
+    "devicons/devicon",
+    "icons/cloudflare/cloudflare-original.svg",
+    "d014bdce0669db919c42614f5f8b19a71134f0a7"
+  ],
+  "obsidian": [
+    "simple-icons/simple-icons",
+    "icons/obsidian.svg",
+    "fc35287f3ab72413672fb9c2e96d737f75540d90"
+  ],
+  "github": [
+    "devicons/devicon",
+    "icons/github/github-original.svg",
+    "4eca0628c00b55c4301b28d7a14d9f0262ba3dc3"
+  ],
+  "angular": [
+    "devicons/devicon",
+    "icons/angular/angular-original.svg",
+    "3fa557ad565a4ad6543603eae0e827b8346e3721"
+  ],
+  "java": [
+    "devicons/devicon",
+    "icons/java/java-original.svg",
+    "051bf254ad782820627890ef2b0e06fbae63dc6e"
+  ],
+  "go": [
+    "devicons/devicon",
+    "icons/go/go-original.svg",
+    "433778040df57e9a81529c37fcb6baf70f78ee3d"
+  ],
+  "django": [
+    "simple-icons/simple-icons",
+    "icons/django.svg",
+    "7bb3b99081c529c8d9e6ee95410b9775f1e5c51a"
+  ],
+  "cplusplus": [
+    "devicons/devicon",
+    "icons/cplusplus/cplusplus-original.svg",
+    "6cae2226d09d9b41d074169a19955cbffa104698"
+  ],
+  "dotnet": [
+    "simple-icons/simple-icons",
+    "icons/dotnet.svg",
+    "89df9895712ef885dafa145b040d6969c158ad00"
+  ],
+  "kotlin": [
+    "devicons/devicon",
+    "icons/kotlin/kotlin-original.svg",
+    "1b8d8f462889aba98ab6e0647e674af0bebfef92"
+  ],
+  "swift": [
+    "devicons/devicon",
+    "icons/swift/swift-original.svg",
+    "68630abe025f545b05ce17942a2b98bf454d89b7"
+  ],
+  "react": [
+    "devicons/devicon",
+    "icons/react/react-original.svg",
+    "9af92b9dd783a9e1a2f07bdc5376724c08f05ef2"
+  ],
+  "nextjs": [
+    "devicons/devicon",
+    "icons/nextjs/nextjs-original.svg",
+    "6a080479ef02569733e6fb1e7d9e4a6317b244fa"
+  ],
+  "spring": [
+    "devicons/devicon",
+    "icons/spring/spring-original.svg",
+    "9a10e7f405fb17d3aa38b1e1a73961fba4a113df"
+  ],
+  "flutter": [
+    "devicons/devicon",
+    "icons/flutter/flutter-original.svg",
+    "bd8d0b4ac1e176d52e3a738fa619b063040d7e27"
+  ],
+  "symfony": [
+    "devicons/devicon",
+    "icons/symfony/symfony-original.svg",
+    "fb7b8fd10dec41ee2a8a11b58fe341d296021639"
+  ],
+  "powershell": [
+    "devicons/devicon",
+    "icons/powershell/powershell-original.svg",
+    "f3daf0fcb44605c5884be209acbbe82a0671acb2"
+  ],
+  "fastapi": [
+    "devicons/devicon",
+    "icons/fastapi/fastapi-original.svg",
+    "85f2d133724ff316983242ee963694382da75e48"
+  ],
+  "azuresqldatabase": [
+    "devicons/devicon",
+    "icons/azuresqldatabase/azuresqldatabase-original.svg",
+    "4cfff465d82c862593eb70a7600ca569839b68d7"
+  ],
+  "csharp": [
+    "devicons/devicon",
+    "icons/csharp/csharp-original.svg",
+    "acc487eb512c10a78f653a41a72c3f77400bf660"
+  ],
+  "php": [
+    "devicons/devicon",
+    "icons/php/php-original.svg",
+    "32b7a5b44cf3018c450cd5b5e2334dbe57901f89"
+  ],
+  "elixir": [
+    "devicons/devicon",
+    "icons/elixir/elixir-original.svg",
+    "300b11d9a373a2d5e3ea5001a71d5392d6c1138e"
+  ],
+  "nodejs": [
+    "devicons/devicon",
+    "icons/nodejs/nodejs-original.svg",
+    "61738185b918e53190d5cccd674dcb02e2e4c338"
+  ],
+  "rust": [
+    "devicons/devicon",
+    "icons/rust/rust-original.svg",
+    "3f2c9b0ac251a6660393fa3c87f067c1af0974d1"
+  ],
+  "javascript": [
+    "devicons/devicon",
+    "icons/javascript/javascript-original.svg",
+    "7975261bd47d0112fab7f5a376e1293e56a55584"
+  ],
+  "python": [
+    "devicons/devicon",
+    "icons/python/python-original.svg",
+    "e0e096a24e59fb9f1e501899389e3905c6c27cd7"
+  ],
+  "laravel": [
+    "devicons/devicon",
+    "icons/laravel/laravel-original.svg",
+    "acb8b52965fc885b23c35881ea132d7404ad4ee8"
+  ],
+  "typescript": [
+    "devicons/devicon",
+    "icons/typescript/typescript-original.svg",
+    "e1db5f196597f0815d315dfacf4191bb3df75fa4"
+  ],
+  "vuejs": [
+    "devicons/devicon",
+    "icons/vuejs/vuejs-original.svg",
+    "27afad0c44c4d0e3d2d1f52f8f5e797e6d46f014"
+  ]
+}

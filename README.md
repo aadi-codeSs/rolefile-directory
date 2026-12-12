@@ -7,3 +7,7 @@ Rolefile helps you pick a coding agent and inspect the instructions before using
 ## Development
 
 Use Node.js 22.13 or newer and run `npm ci`. The app uses Next.js, React, TypeScript and Tailwind CSS. Keep machine-specific settings outside version control.
+
+## Catalog
+
+The [snapshot](snapshot/) contains 166 roles. The [license notices](notices/) cover the catalog and prompts. Agent Installer uses the public data files of the Rolefile site you specify.
