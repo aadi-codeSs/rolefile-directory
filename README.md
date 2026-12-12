@@ -11,3 +11,5 @@ Use Node.js 22.13 or newer and run `npm ci`. The app uses Next.js, React, TypeSc
 ## Catalog
 
 The [snapshot](snapshot/) contains 166 roles. The [license notices](notices/) cover the catalog and prompts. Agent Installer uses the public data files of the Rolefile site you specify.
+
+Run `npm run import` to generate the search index and Markdown files. The [importer](scripts/import.mjs) checks source hashes, order and group membership.
