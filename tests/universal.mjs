@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {brief,expected} from './evaluation.mjs'
 import {convert} from '../lib/convert.ts'
 import {agents} from '../server/index.ts'
-for(const k of ['GROQ_API_KEY','OPENAI_API_KEY','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY'])process.env[k]=''
+for(const k of ['GROQ_API_KEY','OPENAI_API_KEY','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','SUPABASE_PUBLISHABLE_KEY','ROLEFILE_READER_TOKEN'])process.env[k]=''
 const dir='evidence/universal/'
 fs.mkdirSync(dir,{recursive:true})
 const {url,close}=await start(),b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'})
@@ -190,7 +190,7 @@ await shot('recovery')
 await page.close()
 for(const file of fs.readdirSync('.next/static/chunks',{recursive:true}).filter(x=>x.endsWith('.js'))){
  const js=fs.readFileSync('.next/static/chunks/'+file,'utf8')
- assert.ok(!js.includes(brief)&&!js.includes('SUPABASE_SERVICE_ROLE_KEY')&&!js.includes('GROQ_API_KEY')&&!js.includes('api.groq.com')&&!js.includes('OPENAI_API_KEY')&&!js.includes('api.openai.com/v1/'))
+ assert.ok(!js.includes(brief)&&!js.includes('SUPABASE_SERVICE_ROLE_KEY')&&!js.includes('ROLEFILE_READER_TOKEN')&&!js.includes('x-rolefile-reader')&&!js.includes('GROQ_API_KEY')&&!js.includes('api.groq.com')&&!js.includes('OPENAI_API_KEY')&&!js.includes('api.openai.com/v1/'))
 }
 check('No private test markers or server keys in browser chunks',true)
 check('Page errors '+JSON.stringify(errors),!errors.length)

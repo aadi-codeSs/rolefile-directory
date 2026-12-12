@@ -27,7 +27,14 @@ global.fetch=async(url,opts)=>{
  const body=opts.body&&JSON.parse(opts.body)
  assert.equal(opts.cache,'no-store')
  if(url.startsWith('https://unit.invalid/rest/v1/')){
-  assert.equal(opts.headers.apikey,'test-only')
+  if(process.env.ROLEFILE_READER_TOKEN&&url.includes('/rpc/')){
+   assert.equal(opts.headers.apikey,'sb_publishable_fixture')
+   assert.equal(opts.headers['x-rolefile-reader'],'a'.repeat(64))
+   assert.equal(opts.headers.Authorization,undefined)
+  }else{
+   assert.equal(opts.headers.apikey,'test-only')
+   assert.ok(!opts.headers['x-rolefile-reader'])
+  }
   if(failure==='disconnected')throw Error('disconnected')
   if(opts.method==='GET')return Response.json(stored)
   if(opts.method==='DELETE'){deleted++;return new Response(null,{status:204})}
@@ -45,6 +52,7 @@ global.fetch=async(url,opts)=>{
  groqCalls++
  if(failure==='wait')await new Promise(r=>{release=r})
  if(failure==='timeout')throw new DOMException('timeout','TimeoutError')
+ if(failure==='auth')return new Response(null,{status:401})
  if(failure==='quota')return new Response(null,{status:429})
  assert.equal(body.model,'openai/gpt-oss-20b')
  assert.equal(body.response_format.type,'json_schema')
@@ -75,7 +83,7 @@ global.fetch=async(url,opts)=>{
  }
  return Response.json({choices:[{finish_reason:failure==='truncated'?'length':'stop', message:failure==='refusal'?{refusal:'declined'}:{role:'assistant',content:JSON.stringify(o)}}]})
 }
-Object.assign(process.env,{GROQ_MODEL:'',GROQ_API_KEY:'',SUPABASE_URL:'',SUPABASE_SERVICE_ROLE_KEY:'',OPENAI_API_KEY:'unused-fixture'})
+Object.assign(process.env,{GROQ_MODEL:'',GROQ_API_KEY:'',SUPABASE_URL:'',SUPABASE_SERVICE_ROLE_KEY:'',SUPABASE_PUBLISHABLE_KEY:'',ROLEFILE_READER_TOKEN:'',OPENAI_API_KEY:'unused-fixture'})
 check('No inference when unconfigured',(await (await ask()).json()).source==='local'&&sent===0)
 check('Do not send pasted keys',(await ask({task:'gsk_'+'a'.repeat(48)})).status===400&&sent===0)
 const sample=features('React Native and Supabase')
@@ -93,6 +101,16 @@ check('Index is idempotent',(await refresh()).unchanged===166&&groqCalls===3)
 stored[0].content_hash='old';stored.push({...stored[0],slug:'obsolete'})
 check('Changed only indexing',(await refresh()).indexed===1&&updated===1&&deleted===1&&groqCalls===3)
 stored=docs
+Object.assign(process.env,{SUPABASE_PUBLISHABLE_KEY:'sb_publishable_fixture',ROLEFILE_READER_TOKEN:'a'.repeat(64),SUPABASE_SERVICE_ROLE_KEY:''})
+check('Reader can retrieve all records',(await retrieve(brief,AbortSignal.timeout(5000))).length===166)
+await assert.rejects(refresh(),e=>e.status===503)
+check('Reader cannot index',updated===1&&deleted===1)
+process.env.SUPABASE_SERVICE_ROLE_KEY='test-only'
+const before=sent
+process.env.ROLEFILE_READER_TOKEN=''
+await assert.rejects(retrieve(brief,AbortSignal.timeout(5000)),e=>e.status===503)
+check('Incomplete reader never falls back to admin key',sent===before)
+process.env.ROLEFILE_READER_TOKEN='a'.repeat(64)
 process.env.GROQ_API_KEY='fixture'
 const response=await ask()
 assert.match(response.headers.get('Cache-Control'),/private, no-store/)
@@ -102,7 +120,12 @@ const custom=await (await ask({slug:expected[0]})).json()
 const standard=JSON.parse(fs.readFileSync('public/data/exports/1.0.0/mobile-developer/codex.json'))
 assert.deepEqual(custom.capabilities,standard.capabilities)
 check('Safe personalized package',custom.personalized&&custom.files[0].text.includes('Verify expired sessions.')&&!JSON.stringify(custom).includes(brief))
-for(failure of ['stale','missing','dimensions','old-model','disconnected','truncated','timeout','quota','invalid','duplicate','claim','malformed','refusal']){
+for(failure of ['stale','missing','dimensions','old-model','disconnected']){
+ await assert.rejects(retrieve(brief,AbortSignal.timeout(5000)),e=>failure==='disconnected'?e.message==='disconnected':e.status===409)
+ const data=await (await ask()).json()
+ check('Reject bad index, rank in-memory candidates '+failure,data.source==='ai'&&data.note?.includes('local catalog')&&data.team.join()===expected.join())
+}
+for(failure of ['auth','truncated','timeout','quota','invalid','duplicate','claim','malformed','refusal']){
  const data=await (await ask()).json()
  check('Provider '+failure,data.source==='local'&&(failure==='refusal'?data.status==='none':!!data.note))
 }

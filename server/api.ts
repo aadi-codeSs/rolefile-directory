@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {agents,rules,groq,retrieve,Upstream} from './index.ts'
+import {agents,rules,groq,retrieve,inMemory,Upstream} from './index.ts'
 import {isPlatform,limited,mapTools,type Amendment,type Candidate,type Finding,type Platform} from '../lib/ports.ts'
 import {convert} from '../lib/convert.ts'
 import {lexical} from '../lib/rank.ts'
@@ -39,9 +39,18 @@ async function match(task:string,platform:Platform,signal:AbortSignal):Promise<F
  const fallback=(note:string)=>({...local.found,note})
  if(!process.env.GROQ_API_KEY?.trim())return fallback('AI matching is not configured.')
  try{
-  const vectors=await retrieve(task,signal)
-  signal.throwIfAborted()
-  const brief=await structured('rolefile_objectives',objectives,'Extract the requested objective, technologies, constraints, skills and deliverables. Use "Unspecified" for missing facts. Never infer frameworks.',{task},signal)
+  let note:string|undefined
+  // A cold Data API connection can take several seconds. Start both independent requests together.
+  const lookup=new AbortController()
+  const retrieval=retrieve(task,AbortSignal.any([signal,lookup.signal,AbortSignal.timeout(10000)])).catch(e=>{
+   signal.throwIfAborted()
+   lookup.signal.throwIfAborted()
+   note=(e instanceof Upstream&&e.status===409?'The hosted index is out of date.':'The hosted index is unavailable.')+' Groq ranked candidates from the local catalog.'
+   return inMemory(task)
+  })
+  const [vectors,brief]=await Promise.all([retrieval,
+   structured('rolefile_objectives',objectives,'Extract the requested objective, technologies, constraints, skills and deliverables. Use "Unspecified" for missing facts. Never infer frameworks.',{task},signal)
+  ]).finally(()=>lookup.abort())
   if(!fields(brief,objectives))throw new Upstream(502)
   signal.throwIfAborted()
   const enhanced=lexical(rules,task+' '+Object.values(brief).join(' '))
@@ -60,10 +69,15 @@ async function match(task:string,platform:Platform,signal:AbortSignal):Promise<F
      new Set(items.map(m=>m.slug)).size!==items.length||new Set(team).size!==team.length||team.some(s=>!items.some(m=>m.slug===s))||
      new Set(items.filter(m=>team.includes(m.slug)).map(m=>m.responsibility.toLowerCase().trim())).size!==team.length||
      (result.status==='match')!==!!items.length||(result.status!=='match'&&!safe(result.message)))throw new Upstream(502)
-  return {source:'ai',status:result.status,message:result.message,items,team:team.length<2?[]:team}
+  return {source:'ai',note,status:result.status,message:result.message,items,team:team.length<2?[]:team}
  }catch(e){
   if(e instanceof Upstream&&e.status===422)return {source:'local',status:'none',team:[],items:[],message:'The provider declined this request. Try another task or browse the catalog.'}
-  return fallback(e instanceof Upstream&&e.status===409?'The search index is stale. Using local keywords.':e instanceof Upstream&&e.status===429?'Groq limit reached. Wait a minute before retrying.':'AI matching is unavailable. Using local keywords.')
+  if(e instanceof Upstream){
+   if([401,403].includes(e.status))return fallback('Groq denied access. Check the server key and model permissions.')
+   if(e.status===429)return fallback('Groq limit reached. Check your free quota before retrying.')
+   if(e.status===502)return fallback('The Groq response could not be verified. Try a shorter task.')
+  }
+  return fallback('AI matching is unavailable. Using local keywords.')
  }
 }
 async function personalize(task:string,p:Platform,slug:string,signal:AbortSignal){

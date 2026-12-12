@@ -28,25 +28,35 @@ export function groq(body:unknown,signal:AbortSignal){
  if(!key)throw new Upstream(503)
  return jsonCall('https://api.groq.com/openai/v1/chat/completions',body,{Authorization:'Bearer '+key},signal)
 }
+export function hosted(){
+ return !!(process.env.SUPABASE_URL||process.env.SUPABASE_SERVICE_ROLE_KEY||process.env.SUPABASE_PUBLISHABLE_KEY||process.env.ROLEFILE_READER_TOKEN)
+}
 export function db(path:string,body:unknown,signal:AbortSignal,method='POST'){
- const base=process.env.SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY
- if(!base||!key)throw new Upstream(503)
+ const {SUPABASE_URL:base,SUPABASE_PUBLISHABLE_KEY:pub,ROLEFILE_READER_TOKEN:reader}=process.env
+ const reading=path==='rpc/rolefile_search'&&!!(pub||reader)
+ const key=reading?pub:process.env.SUPABASE_SERVICE_ROLE_KEY
+ if(!base||!key||reading&&(!pub?.startsWith('sb_publishable_')||!reader||!/^[0-9a-f]{64}$/.test(reader)))throw new Upstream(503)
  const origin=new URL(base)
  if(origin.protocol!=='https:'&&!(origin.protocol==='http:'&&['localhost','127.0.0.1'].includes(origin.hostname)))throw new Upstream(503)
- const headers:Record<string,string>={apikey:key,Prefer:'resolution=merge-duplicates,return=minimal'}
- if(!key.startsWith('sb_secret_'))headers.Authorization='Bearer '+key
+ const headers:Record<string,string>={apikey:key}
+ if(reading)headers['x-rolefile-reader']=reader!
+ else if(!key.startsWith('sb_secret_'))headers.Authorization='Bearer '+key
+ if(path.includes('on_conflict='))headers.Prefer='resolution=merge-duplicates,return=minimal'
  return jsonCall(base.replace(/\/$/,'')+'/rest/v1/'+path,body,headers,signal,method)
 }
 function aligned(a:Doc,b?:Meta){
  return b&&b.content_hash===a.content_hash&&b.embedding_model===model&&b.dimensions===dimensions&&b.index_version===indexVersion
 }
 let cached:number[][]|undefined
-export async function retrieve(task:string,signal:AbortSignal){
- const query_embedding=features(task)
- if(!process.env.SUPABASE_URL&&!process.env.SUPABASE_SERVICE_ROLE_KEY){
+export function inMemory(task:string){
+  const query_embedding=features(task)
   const vectors=cached??=docs.map(d=>features(d.searchable))
   return docs.map((d,i)=>({slug:d.slug,similarity:vectors[i].reduce((sum,x,j)=>sum+x*query_embedding[j],0)})).sort((a,b)=>b.similarity-a.similarity||a.slug.localeCompare(b.slug))
- }
+}
+export async function retrieve(task:string,signal:AbortSignal){
+ signal.throwIfAborted()
+ if(!hosted())return inMemory(task)
+ const query_embedding=features(task)
  const rows:(Meta&{similarity:number})[]=await db('rpc/rolefile_search',{query_embedding},signal)
  if(!Array.isArray(rows)||rows.length!==docs.length||!rows.every(x=>Number.isFinite(x.similarity)&&Math.abs(x.similarity)<=1.001))throw new Upstream(409)
  const map=new Map(rows.map(x=>[x.slug,x]))

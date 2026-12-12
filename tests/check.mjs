@@ -10,8 +10,9 @@ const capture=json('snapshot/live.json'),meta=json('snapshot/metadata.json'),git
 const digest=s=>createHash('sha256').update(s).digest('hex')
 const failures=[],visited=new Map(),records=[],groups=[],exportsChecked=[],pageResults=[]
 const targets=new Set(),external=new Set(),images=new Set(),routes=new Set()
-const origin=(process.env.NEXT_PUBLIC_BASE_URL||'http://localhost:3000').replace(/\/$/,'')
 const {url,close}=await start()
+// Next loads the built app’s configured base from .env.local in prepare().
+const origin=(process.env.NEXT_PUBLIC_BASE_URL||'http://localhost:3000').replace(/\/$/,'')
 const fold=s=>{let a=0,b=0;for(let i=0;i<s.length;i++){a=(Math.imul(a,31)+s.charCodeAt(i))>>>0;b=(Math.imul(b,131)+s.charCodeAt(i))>>>0}return [a,b]}
 function compare(name,a,b){
  if(JSON.stringify(a)===JSON.stringify(b))return true
