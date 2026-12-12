@@ -51,3 +51,5 @@ Use **Original** for the catalog prompt. **Adapted** shows the exact file for th
 ## Match by task
 
 The [local ranker](lib/rank.ts) gives extra weight to specific terms. A TypeScript generics question can use one role, while a database and mobile review can benefit from several.
+
+An optional Supabase index uses pgvector for retrieval. Keep management credentials outside the web client and run indexing separately from the application build.
