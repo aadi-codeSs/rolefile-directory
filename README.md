@@ -19,3 +19,5 @@ Run `npm run import` to generate the search index and Markdown files. The [impor
 The [catalog module](lib/catalog.ts) exposes short records for browsing. The [file-tab mark](lib/brand.tsx), local fonts and server icons are included in the project.
 
 Press Ctrl+K or Cmd+K for quick search. Move with the arrow keys, press Enter to open a role or Escape to dismiss.
+
+The [search desk](lib/desk.tsx) keeps the current result beside the prompt. Try searching for `typescript pro`. Preview, copy or download the full file from the result.
